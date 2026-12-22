@@ -26,6 +26,8 @@ const state = {
   accusedAccomplice: '',
   confirmingVerdict: false,
   localModal: null,
+  notebookFilter: 'all', // 'all' | 'prime' | 'unknown' | 'discarded'
+  notebookSyncState: 'saved', // 'saved' | 'saving' | 'dirty'
   lastUnlockedCount: 0,
   lastStage: 0,
   copiedToast: false,
@@ -491,6 +493,7 @@ function handlePrepareVerdict(ev) {
 async function confirmAndSendVerdict(localAuth = null) {
   try {
     state.errorMsg = '';
+    await flushNotebookSyncNow();
     state.room = await api(`/api/rooms/${state.roomCode}/verdict`, 'POST', {
       accusedCulpritPlayerId: state.accusedCulprit,
       accusedAccomplicePlayerId: state.accusedAccomplice || null,
@@ -524,30 +527,546 @@ function leaveRoom() {
   render();
 }
 
-// Libreta privada en localStorage
-function getNoteKey() {
-  return `rochos_notes_${state.roomCode}_r${state.room?.roundNumber || 1}`;
+// === LIBRETA DE INVESTIGACIÓN ESTRUCTURADA Y VOTACIÓN DE LA MÁS ELABORADA ===
+let notebookSyncTimer = null;
+
+function getNotebookStorageKey() {
+  return `rochos_nb_v2_${state.roomCode}_r${state.room?.roundNumber || 1}`;
 }
 
-function loadNotes() {
+function emptyNotebook() {
+  return {
+    generalNotes: '',
+    clueNotes: '',
+    entries: {}
+  };
+}
+
+function normalizeEntry(raw) {
+  const e = raw && typeof raw === 'object' ? raw : {};
+  return {
+    status: ['unknown', 'prime', 'discarded'].includes(e.status)
+      ? e.status
+      : e.discarded
+      ? 'discarded'
+      : 'unknown',
+    quirk: String(e.quirk || ''),
+    alibiVerdict: ['neutral', 'credible', 'lie'].includes(e.alibiVerdict)
+      ? e.alibiVerdict
+      : 'neutral',
+    linkedIds: Array.isArray(e.linkedIds) ? e.linkedIds.slice() : [],
+    details: String(e.details !== undefined ? e.details : e.text || '')
+  };
+}
+
+function computeLocalDetailUnits(nb) {
+  let units = 0;
+  const g = String(nb.generalNotes || '').trim();
+  const c = String(nb.clueNotes || '').trim();
+  if (g.length >= 15) units += Math.min(4, Math.ceil(g.length / 40));
+  if (c.length >= 10) units += Math.min(3, Math.ceil(c.length / 35));
+
+  for (const rawE of Object.values(nb.entries || {})) {
+    const e = normalizeEntry(rawE);
+    if (e.status !== 'unknown') units += 1;
+    if (e.quirk.trim().length >= 3) units += 1;
+    if (e.alibiVerdict !== 'neutral') units += 1;
+    if (e.linkedIds.length > 0) units += Math.min(2, e.linkedIds.length);
+    if (e.details.trim().length >= 8) units += Math.min(3, Math.ceil(e.details.trim().length / 30));
+  }
+  return units;
+}
+
+function getDetailRankLabel(units) {
+  if (units >= 15) return { label: '🏆 Nivel Sherlock · Candidata al Premio (+160 pts)', pct: 100 };
+  if (units >= 8) return { label: '🔎 Expediente muy detallado', pct: Math.min(95, 50 + units * 3) };
+  if (units >= 3) return { label: '🕵️ Apuntes en marcha', pct: 22 + units * 6 };
+  return { label: '📝 Libreta recién abierta', pct: Math.max(6, units * 8) };
+}
+
+function loadNotebook() {
+  let local = null;
   try {
-    return JSON.parse(localStorage.getItem(getNoteKey()) || '{}');
-  } catch (_) {
-    return {};
+    const raw = localStorage.getItem(getNotebookStorageKey());
+    if (raw) local = JSON.parse(raw);
+  } catch (_) {}
+
+  // Si no hay copia local (por ejemplo si cambió de navegador y reconectó con PIN), hidratar desde myNotebook del servidor
+  const srv = state.room?.myNotebook;
+  const base = local && typeof local === 'object' ? local : srv && typeof srv === 'object' ? srv : emptyNotebook();
+
+  const entries = {};
+  if (base.entries && typeof base.entries === 'object') {
+    for (const [sid, val] of Object.entries(base.entries)) {
+      entries[sid] = normalizeEntry(val);
+    }
+  }
+  return {
+    generalNotes: String(base.generalNotes || ''),
+    clueNotes: String(base.clueNotes || ''),
+    entries
+  };
+}
+
+function writeNotebookLocal(nb) {
+  try {
+    localStorage.setItem(getNotebookStorageKey(), JSON.stringify(nb));
+  } catch (_) {}
+}
+
+function updateNotebookSyncBadgeDom() {
+  const el = document.getElementById('nb-sync-indicator');
+  if (!el) return;
+  if (state.notebookSyncState === 'saving') {
+    el.textContent = '⏳ Guardando apuntes…';
+  } else if (state.notebookSyncState === 'dirty') {
+    el.textContent = '✍️ Editando…';
+  } else {
+    el.textContent = '☁️ Libreta guardada en privado';
+  }
+
+  const meterFill = document.getElementById('nb-meter-fill');
+  const meterText = document.getElementById('nb-meter-label');
+  const meterCount = document.getElementById('nb-meter-count');
+  if (meterFill && meterText && meterCount) {
+    const units = computeLocalDetailUnits(loadNotebook());
+    const info = getDetailRankLabel(units);
+    meterFill.style.width = `${info.pct}%`;
+    meterText.textContent = info.label;
+    meterCount.textContent = `${units} detalles anotados`;
   }
 }
 
-function saveNote(suspectPlayerId, patch) {
-  const all = loadNotes();
-  all[suspectPlayerId] = { ...(all[suspectPlayerId] || {}), ...patch };
-  localStorage.setItem(getNoteKey(), JSON.stringify(all));
+async function flushNotebookSyncNow() {
+  if (notebookSyncTimer) {
+    clearTimeout(notebookSyncTimer);
+    notebookSyncTimer = null;
+  }
+  if (!state.roomCode || !state.token || state.room?.status !== 'PLAYING' || !state.room?.me) {
+    return;
+  }
+  try {
+    state.notebookSyncState = 'saving';
+    updateNotebookSyncBadgeDom();
+    const nb = loadNotebook();
+    await api(`/api/rooms/${state.roomCode}/save-notebook`, 'POST', { notebook: nb });
+    state.notebookSyncState = 'saved';
+    updateNotebookSyncBadgeDom();
+  } catch (_) {
+    state.notebookSyncState = 'dirty';
+    updateNotebookSyncBadgeDom();
+  }
 }
 
-function toggleDiscardSuspect(suspectPlayerId) {
-  const all = loadNotes();
-  const cur = Boolean(all[suspectPlayerId]?.discarded);
-  saveNote(suspectPlayerId, { discarded: !cur });
+function scheduleNotebookSync() {
+  state.notebookSyncState = 'dirty';
+  updateNotebookSyncBadgeDom();
+  if (notebookSyncTimer) clearTimeout(notebookSyncTimer);
+  notebookSyncTimer = setTimeout(() => {
+    flushNotebookSyncNow();
+  }, 450);
+}
+
+function updateNotebookGeneral(field, value) {
+  const nb = loadNotebook();
+  nb[field] = value;
+  writeNotebookLocal(nb);
+  scheduleNotebookSync();
+}
+
+function updateSuspectNoteText(suspectId, field, value) {
+  const nb = loadNotebook();
+  const cur = normalizeEntry(nb.entries[suspectId]);
+  cur[field] = value;
+  nb.entries[suspectId] = cur;
+  writeNotebookLocal(nb);
+  scheduleNotebookSync();
+}
+
+function setSuspectNoteField(suspectId, field, value) {
+  const nb = loadNotebook();
+  const cur = normalizeEntry(nb.entries[suspectId]);
+  cur[field] = cur[field] === value && field === 'alibiVerdict' ? 'neutral' : value;
+  nb.entries[suspectId] = cur;
+  writeNotebookLocal(nb);
+  scheduleNotebookSync();
   render();
+}
+
+function toggleSuspectLink(suspectId, targetSuspectId) {
+  const nb = loadNotebook();
+  const cur = normalizeEntry(nb.entries[suspectId]);
+  const idx = cur.linkedIds.indexOf(targetSuspectId);
+  if (idx >= 0) {
+    cur.linkedIds.splice(idx, 1);
+  } else {
+    cur.linkedIds.push(targetSuspectId);
+  }
+  nb.entries[suspectId] = cur;
+  writeNotebookLocal(nb);
+  scheduleNotebookSync();
+  render();
+}
+
+async function voteNotebook(targetPlayerId, localAuth = null) {
+  try {
+    state.errorMsg = '';
+    state.room = await api(`/api/rooms/${state.roomCode}/vote-notebook`, 'POST', {
+      targetPlayerId,
+      localAuth
+    });
+    if (state.localModal) {
+      state.localModal.gamification = {
+        ...(state.localModal.gamification || {}),
+        notebookVote: targetPlayerId
+      };
+      renderLocalModal();
+    }
+    render();
+  } catch (e) {
+    if (state.localModal) {
+      state.localModal.error = e.message;
+      renderLocalModal();
+    } else {
+      state.errorMsg = e.message;
+      render();
+    }
+  }
+}
+
+function renderNotebooksGalleryCard(room) {
+  const gallery = room.reveal?.notebooksGallery || [];
+  if (!gallery.length) return '';
+
+  const myId = room.me?.id || '';
+  const myVote = room.myGamification?.notebookVote || '';
+  const rosterById = {};
+  for (const r of room.publicRoster || []) {
+    rosterById[r.playerId] = r;
+  }
+
+  let maxVotes = 0;
+  for (const item of gallery) {
+    if (item.votesReceived > maxVotes) maxVotes = item.votesReceived;
+  }
+
+  // Ordenar mostrando primero las libretas con más detalles y votos para facilitar la lectura
+  const sortedGallery = gallery
+    .slice()
+    .sort(
+      (a, b) =>
+        b.votesReceived - a.votesReceived ||
+        b.detailUnits - a.detailUnits ||
+        a.playerName.localeCompare(b.playerName, 'es')
+    );
+
+  const cardsHtml = sortedGallery
+    .map((nb) => {
+      const isMe = nb.playerId === myId;
+      const isMyVote = myVote === nb.playerId;
+      const isLeader = maxVotes > 0 && nb.votesReceived === maxVotes;
+
+      const entryRows = Object.entries(nb.entries || {})
+        .map(([sid, rawE]) => {
+          const e = normalizeEntry(rawE);
+          const hasAnything =
+            e.status !== 'unknown' ||
+            e.quirk.trim() ||
+            e.alibiVerdict !== 'neutral' ||
+            e.linkedIds.length > 0 ||
+            e.details.trim();
+          if (!hasAnything) return '';
+
+          const target = rosterById[sid];
+          const targetName = target ? `${target.playerName} (${target.characterTitle})` : sid;
+          const statusBadge =
+            e.status === 'prime'
+              ? '<span class="badge badge-crimson" style="font-size:0.62rem;">🔥 Sospechoso</span>'
+              : e.status === 'discarded'
+              ? '<span class="badge" style="font-size:0.62rem; background:#374151; color:#e5e7eb;">❌ Descartado</span>'
+              : '';
+          const alibiBadge =
+            e.alibiVerdict === 'credible'
+              ? '<span style="color:#6ee7b7; font-size:0.72rem; font-weight:700;"> · ✅ Coartada creíble</span>'
+              : e.alibiVerdict === 'lie'
+              ? '<span style="color:#fde68a; font-size:0.72rem; font-weight:700;"> · 🤥 Coartada falsa</span>'
+              : '';
+          const linkNames = e.linkedIds
+            .map((lid) => rosterById[lid]?.playerName)
+            .filter(Boolean)
+            .join(', ');
+
+          return `
+            <div class="nb-showcase-entry ${e.status === 'prime' ? 'entry-prime' : e.status === 'discarded' ? 'entry-discarded' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong>👤 ${esc(targetName)}</strong>
+                ${statusBadge}
+              </div>
+              ${alibiBadge ? `<div>${alibiBadge}</div>` : ''}
+              ${e.quirk.trim() ? `<div style="color:#f5df93;">🎭 Rasgo anotado: <em>${esc(e.quirk)}</em></div>` : ''}
+              ${linkNames ? `<div style="color:#93c5fd;">🕸️ Vínculos: ${esc(linkNames)}</div>` : ''}
+              ${e.details.trim() ? `<div style="color:#e5e7eb; margin-top:2px;">📝 ${esc(e.details)}</div>` : ''}
+            </div>
+          `;
+        })
+        .filter(Boolean)
+        .join('');
+
+      const hasContent =
+        nb.generalNotes.trim() || nb.clueNotes.trim() || entryRows.length > 0;
+
+      const bodyContent = hasContent
+        ? `
+          ${
+            nb.generalNotes.trim()
+              ? `<div class="lore-banner" style="margin:4px 0; padding:7px 10px; font-size:0.81rem;"><strong>🧩 Hipótesis:</strong> ${esc(nb.generalNotes)}</div>`
+              : ''
+          }
+          ${
+            nb.clueNotes.trim()
+              ? `<div class="lore-banner" style="margin:4px 0; padding:7px 10px; font-size:0.81rem; border-left-color:#3b82f6; background:rgba(59,130,246,0.1);"><strong>🔎 Pistas:</strong> ${esc(nb.clueNotes)}</div>`
+              : ''
+          }
+          ${entryRows ? `<div class="nb-showcase-entries">${entryRows}</div>` : ''}
+        `
+        : `<p class="muted" style="font-size:0.8rem; font-style:italic; margin:4px 0;">No tomó apuntes en su libreta durante esta ronda.</p>`;
+
+      let actionBtn = '';
+      if (!room.me) {
+        actionBtn = `<div class="muted" style="font-size:0.76rem; text-align:center;">Modo espectador / director</div>`;
+      } else if (isMe) {
+        actionBtn = `<div class="muted" style="font-size:0.78rem; text-align:center; padding:6px; border:1px dashed var(--border); border-radius:8px;">✍️ Esta es tu libreta (${nb.votesReceived} ${nb.votesReceived === 1 ? 'voto recibido' : 'votos recibidos'})</div>`;
+      } else {
+        actionBtn = `
+          <button class="btn ${isMyVote ? 'btn-gold' : 'btn-outline'} btn-block" type="button" style="padding:8px 10px; font-size:0.83rem;" onclick="voteNotebook('${esc(nb.playerId)}')">
+            ${isMyVote ? `✅ Votada por ti (+30 pts)` : `📓 Votar Libreta de ${esc(nb.playerName)} (+30 pts)`}
+          </button>
+        `;
+      }
+
+      return `
+        <div class="nb-showcase-card ${isMyVote ? 'voted-by-me' : ''} ${isLeader ? 'top-voted' : ''}">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <div style="width:52px; height:44px; flex-shrink:0;">${getPortraitSvg(nb.characterCode)}</div>
+                <div>
+                  <strong class="gold-text" style="font-size:0.95rem;">${esc(nb.playerName)}</strong>
+                  <div class="muted" style="font-size:0.75rem;">${esc(nb.characterTitle)}</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                ${isLeader ? `<span class="badge badge-gold" style="display:inline-block; margin-bottom:3px;">🏆 LÍDER</span><br/>` : ''}
+                <span class="points-chip" style="font-size:0.72rem;">🗳️ ${nb.votesReceived} ${nb.votesReceived === 1 ? 'voto' : 'votos'}</span>
+              </div>
+            </div>
+            <div style="font-size:0.74rem; color:#9ca3af; margin-bottom:6px;">
+              📑 Nivel de detalle registrado: <strong class="gold-text">${nb.detailUnits}</strong> apuntes
+            </div>
+            ${bodyContent}
+          </div>
+          <div>${actionBtn}</div>
+        </div>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="card card-gold">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <h3 class="gold-text" style="margin:0;">📓 Premio a «La Libreta Más Elaborada»</h3>
+        <span class="points-chip">${
+          myVote
+            ? '✅ +30 pts por votar'
+            : '🎁 ¡Vota y gana +30 pts! (Ganador: +120 pts + 40/voto)'
+        }</span>
+      </div>
+      <p class="muted" style="margin-bottom:8px;">
+        Ahora todas las libretas privadas se desclasifican. Revisa las deducciones, rasgos y vínculos que apuntó cada jugador y vota la libreta más trabajada (${room.reveal?.totalNotebookVotes || 0} votos emitidos; el marcador se actualiza al instante):
+      </p>
+      <div class="nb-gallery-grid">${cardsHtml}</div>
+    </div>
+  `;
+}
+
+function renderPrivateNotebookTab(room) {
+  const nb = loadNotebook();
+  const units = computeLocalDetailUnits(nb);
+  const rankInfo = getDetailRankLabel(units);
+  const suspectsOnly = room.publicRoster.filter((r) => !r.isInvestigator);
+  const unlockedClues = (room.clues || []).filter((c) => c.unlocked && c.text);
+
+  const countPrime = suspectsOnly.filter((s) => normalizeEntry(nb.entries[s.playerId]).status === 'prime').length;
+  const countDiscarded = suspectsOnly.filter((s) => normalizeEntry(nb.entries[s.playerId]).status === 'discarded').length;
+  const countUnknown = suspectsOnly.length - countPrime - countDiscarded;
+
+  const filteredSuspects = suspectsOnly.filter((s) => {
+    if (state.notebookFilter === 'all') return true;
+    return normalizeEntry(nb.entries[s.playerId]).status === state.notebookFilter;
+  });
+
+  const cluesQuickRef = unlockedClues.length
+    ? `
+      <div class="nb-clues-ref">
+        <strong style="color:#93c5fd; display:block; margin-bottom:4px;">🔎 Pistas Judiciales Abiertas (Referencia rápida para cruzar datos):</strong>
+        ${unlockedClues.map((c) => `<div style="margin-bottom:3px;">• <strong>${esc(c.title)}:</strong> ${esc(c.text)}</div>`).join('')}
+      </div>
+    `
+    : '';
+
+  const suspectCards = filteredSuspects
+    .map((s) => {
+      const e = normalizeEntry(nb.entries[s.playerId]);
+      const cardStatusCls =
+        e.status === 'prime'
+          ? 'status-prime'
+          : e.status === 'discarded'
+          ? 'status-discarded'
+          : '';
+      const stampHtml =
+        e.status === 'prime'
+          ? '<div class="nb-stamp-prime">¡SOSPECHOSO!</div>'
+          : e.status === 'discarded'
+          ? '<div class="nb-stamp-discarded">DESCARTADO</div>'
+          : '';
+
+      const linkChips = suspectsOnly
+        .filter((other) => other.playerId !== s.playerId)
+        .map((other) => {
+          const isLinked = e.linkedIds.includes(other.playerId);
+          return `<button type="button" class="nb-link-chip ${isLinked ? 'linked' : ''}" onclick="toggleSuspectLink('${esc(s.playerId)}', '${esc(other.playerId)}')">${isLinked ? '🔗 ' : ''}${esc(other.playerName)}</button>`;
+        })
+        .join('');
+
+      return `
+        <div class="nb-dossier-card ${cardStatusCls}">
+          ${stampHtml}
+          <div class="nb-card-top">
+            <div class="nb-mini-portrait">${getPortraitSvg(s.characterCode)}</div>
+            <div style="padding-right:42px;">
+              <strong style="font-size:0.88rem; display:block;">${esc(s.characterTitle)}</strong>
+              <span class="gold-text" style="font-size:0.85rem; font-weight:800;">👤 ${esc(s.playerName)}</span>
+              <div class="muted" style="font-size:0.71rem;">${esc(s.characterIdentity)}</div>
+            </div>
+          </div>
+
+          ${
+            s.publicAlibi
+              ? `<div style="font-size:0.75rem; color:#fde68a; background:rgba(245,158,11,0.1); border-radius:6px; padding:4px 8px; margin-bottom:7px;">🗣️ Coartada declarada: «${esc(s.publicAlibi)}»</div>`
+              : ''
+          }
+
+          <span class="nb-field-label">1. Nivel de sospecha</span>
+          <div class="nb-seg-group">
+            <button type="button" class="nb-seg-btn ${e.status === 'unknown' ? 'active-unknown' : ''}" onclick="setSuspectNoteField('${esc(s.playerId)}', 'status', 'unknown')">❓ En duda</button>
+            <button type="button" class="nb-seg-btn ${e.status === 'prime' ? 'active-prime' : ''}" onclick="setSuspectNoteField('${esc(s.playerId)}', 'status', 'prime')">🔥 Sospechoso</button>
+            <button type="button" class="nb-seg-btn ${e.status === 'discarded' ? 'active-discarded' : ''}" onclick="setSuspectNoteField('${esc(s.playerId)}', 'status', 'discarded')">❌ Descartado</button>
+          </div>
+
+          <span class="nb-field-label">2. Veracidad de su coartada / versión</span>
+          <div class="nb-seg-group">
+            <button type="button" class="nb-seg-btn ${e.alibiVerdict === 'neutral' ? 'active-unknown' : ''}" onclick="setSuspectNoteField('${esc(s.playerId)}', 'alibiVerdict', 'neutral')">⚖️ Sin juzgar</button>
+            <button type="button" class="nb-seg-btn ${e.alibiVerdict === 'credible' ? 'active-credible' : ''}" onclick="setSuspectNoteField('${esc(s.playerId)}', 'alibiVerdict', 'credible')">✅ Creíble</button>
+            <button type="button" class="nb-seg-btn ${e.alibiVerdict === 'lie' ? 'active-lie' : ''}" onclick="setSuspectNoteField('${esc(s.playerId)}', 'alibiVerdict', 'lie')">🤥 Miente</button>
+          </div>
+
+          <label class="nb-field-label" for="nb-quirk-${esc(s.playerId)}">3. Rasgo / manía detectada (Sobre B)</label>
+          <input
+            id="nb-quirk-${esc(s.playerId)}"
+            class="nb-compact-input"
+            type="text"
+            maxlength="120"
+            placeholder="Ej: Conspiranoico, colecciona servilletas, rima…"
+            value="${esc(e.quirk)}"
+            oninput="updateSuspectNoteText('${esc(s.playerId)}', 'quirk', this.value)"
+          />
+
+          <span class="nb-field-label">4. Contactos que menciona o con quienes se cruza</span>
+          <div class="nb-links-wrap">${linkChips}</div>
+
+          <label class="nb-field-label" for="nb-details-${esc(s.playerId)}">5. Apuntes detallados, secretos y contradicciones</label>
+          <textarea
+            id="nb-details-${esc(s.playerId)}"
+            class="nb-compact-textarea"
+            rows="2"
+            maxlength="500"
+            placeholder="Qué dijo en su turno, con quién se contradijo en el careo, rumores…"
+            oninput="updateSuspectNoteText('${esc(s.playerId)}', 'details', this.value)"
+          >${esc(e.details)}</textarea>
+        </div>
+      `;
+    })
+    .join('');
+
+  return `
+    ${room.status === 'ENDED' ? renderNotebooksGalleryCard(room) : ''}
+
+    <div class="card card-gold">
+      <div class="nb-header-bar">
+        <div>
+          <h3 class="gold-text" style="margin:0;">📓 Mi Libreta de Investigación</h3>
+          <div class="muted" style="font-size:0.79rem;">
+            🔒 100 % privada durante la partida · En la Etapa 5 se expone para votar <strong>«La Libreta Más Elaborada» (+160 pts)</strong>
+          </div>
+        </div>
+        <span id="nb-sync-indicator" class="points-chip" style="font-size:0.73rem;">☁️ Libreta guardada en privado</span>
+      </div>
+
+      <div class="nb-meter-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.81rem;">
+          <strong id="nb-meter-label" class="gold-text">${esc(rankInfo.label)}</strong>
+          <span id="nb-meter-count" class="muted">${units} detalles anotados</span>
+        </div>
+        <div class="progress-bar-bg"><div id="nb-meter-fill" class="progress-bar-fill" style="width:${rankInfo.pct}%;"></div></div>
+      </div>
+
+      ${cluesQuickRef}
+
+      <div class="grid-2" style="gap:10px;">
+        <div>
+          <label class="nb-field-label" for="nb-general">🧩 Mi Hipótesis General de la Trama (Autor + Cómplice)</label>
+          <textarea
+            id="nb-general"
+            class="nb-compact-textarea"
+            rows="3"
+            maxlength="1200"
+            placeholder="Escribe tu teoría del robo: quién tiene la prueba, quién le cubre las espaldas y por qué…"
+            oninput="updateNotebookGeneral('generalNotes', this.value)"
+          >${esc(nb.generalNotes)}</textarea>
+        </div>
+        <div>
+          <label class="nb-field-label" for="nb-clues">🔎 Cruce de Pistas Judiciales y Contradicciones Clave</label>
+          <textarea
+            id="nb-clues"
+            class="nb-compact-textarea"
+            rows="3"
+            maxlength="800"
+            placeholder="Qué sospechosos encajan con la Pista 1 y Pista 2, quién mintió en los careos…"
+            oninput="updateNotebookGeneral('clueNotes', this.value)"
+          >${esc(nb.clueNotes)}</textarea>
+        </div>
+      </div>
+
+      <div class="nb-filter-row">
+        <button type="button" class="nb-filter-pill ${state.notebookFilter === 'all' ? 'active' : ''}" onclick="state.notebookFilter='all'; render();">
+          Todos (${suspectsOnly.length})
+        </button>
+        <button type="button" class="nb-filter-pill ${state.notebookFilter === 'prime' ? 'active' : ''}" onclick="state.notebookFilter='prime'; render();">
+          🔥 Sospechosos (${countPrime})
+        </button>
+        <button type="button" class="nb-filter-pill ${state.notebookFilter === 'unknown' ? 'active' : ''}" onclick="state.notebookFilter='unknown'; render();">
+          ❓ En duda (${countUnknown})
+        </button>
+        <button type="button" class="nb-filter-pill ${state.notebookFilter === 'discarded' ? 'active' : ''}" onclick="state.notebookFilter='discarded'; render();">
+          ❌ Descartados (${countDiscarded})
+        </button>
+      </div>
+
+      <div class="nb-grid">
+        ${suspectCards || '<p class="muted">No hay sospechosos en este filtro.</p>'}
+      </div>
+    </div>
+  `;
 }
 
 // Podio de Clasificación General Familiar
@@ -1341,6 +1860,8 @@ function renderGuidedStagePanel(room) {
         }
       </div>
 
+      ${renderNotebooksGalleryCard(room)}
+
       ${renderLeaderboardCard(room)}
 
       <div class="card">
@@ -1472,6 +1993,23 @@ function renderLocalModal() {
           `
             : ''
         }
+      </div>
+    `;
+  } else if (state.room?.status === 'ENDED') {
+    const nbOpts = (state.room.publicRoster || [])
+      .filter((r) => r.playerId !== m.playerId)
+      .map(
+        (r) =>
+          `<option value="${esc(r.playerId)}" ${lg.notebookVote === r.playerId ? 'selected' : ''}>${esc(r.playerName)} (${esc(r.characterTitle)})</option>`
+      )
+      .join('');
+    localGamificationHtml = `
+      <div class="mission-box">
+        <strong style="color:#6ee7b7;">📓 Voto de ${esc(m.playerName)} a la Libreta Más Elaborada (+30 pts)</strong>
+        <select style="margin-top:6px;" onchange="if(this.value) voteNotebook(this.value, ${localAuthJson})">
+          <option value="">— Elegir la mejor libreta —</option>
+          ${nbOpts}
+        </select>
       </div>
     `;
   }
@@ -1788,7 +2326,7 @@ function renderPlayingOrEnded(room) {
         🔎 Pistas (${unlockedCount}/3) y Muro
       </button>
       <button class="tab-btn ${state.activeTab === 'notebook' ? 'active' : ''}" type="button" onclick="state.activeTab='notebook'; render();">
-        📌 Libreta
+        📓 Libreta${room.status === 'ENDED' ? 's (Votar)' : ''}
       </button>
       <button class="tab-btn ${state.activeTab === 'ranking' ? 'active' : ''}" type="button" onclick="state.activeTab='ranking'; render();">
         🏆 Ranking
@@ -1864,33 +2402,7 @@ function renderPlayingOrEnded(room) {
       </div>
     `;
   } else if (state.activeTab === 'notebook') {
-    const notes = loadNotes();
-    const suspectsOnly = room.publicRoster.filter((r) => !r.isInvestigator);
-    const cards = suspectsOnly
-      .map((s) => {
-        const n = notes[s.playerId] || {};
-        return `
-          <div class="polaroid-card ${n.discarded ? 'discarded' : ''}">
-            <div class="pushpin"></div>
-            ${n.discarded ? '<div class="rubber-stamp">DESCARTADO</div>' : ''}
-            <div class="polaroid-portrait">${getPortraitSvg(s.characterCode)}</div>
-            <strong style="font-size:0.86rem;">${esc(s.characterTitle)}</strong>
-            <div class="gold-text" style="font-size:0.84rem; font-weight:800; margin-bottom:6px;">👤 ${esc(s.playerName)}</div>
-            <button class="btn btn-outline btn-block" type="button" style="padding:5px 8px; font-size:0.76rem;" onclick="toggleDiscardSuspect('${esc(s.playerId)}')">
-              ${n.discarded ? '↩️ Quitar Sello' : '❌ Estampar DESCARTADO'}
-            </button>
-            <input id="note-inp-${esc(s.playerId)}" class="note-input" type="text" placeholder="Notas, manía, contactos…" value="${esc(n.text || '')}" oninput="saveNote('${esc(s.playerId)}', { text: this.value })" />
-          </div>
-        `;
-      })
-      .join('');
-
-    bodyHtml = `
-      <div class="card">
-        <h3>📌 Mi Tablero de Investigación (Privado)</h3>
-        <div class="polaroid-grid">${cards}</div>
-      </div>
-    `;
+    bodyHtml = renderPrivateNotebookTab(room);
   } else if (state.activeTab === 'ranking') {
     bodyHtml = renderLeaderboardCard(room);
   } else if (state.activeTab === 'localpass') {

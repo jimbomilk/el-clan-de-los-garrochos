@@ -189,10 +189,10 @@ const STAGES_META = [
   {
     stage: 5,
     shortName: '5. Sentencia y Podio',
-    title: 'ETAPA 5 · SENTENCIA DEL MAZO, REVELACIÓN Y RANKING FAMILIAR',
+    title: 'ETAPA 5 · SENTENCIA, VOTACIÓN DE LIBRETAS Y RANKING FAMILIAR',
     speakAloud:
-      'El Juez o la Juez ha dictado sentencia. ¡Descubrid quién tenía las pruebas, quién ganó las medallas de la ronda y cómo queda la Clasificación General de la familia!',
-    pointsTip: '🏆 Reparto de puntos y medallas del Torneo Familiar'
+      '¡Sentencia dictada! Descubrid quién tenía las pruebas, leed en la Galería los apuntes de todos para votar el premio a «La Libreta Más Elaborada» y mirad cómo queda el Podio Familiar.',
+    pointsTip: '📓 Vota la Libreta Más Elaborada (+30 / +160 pts) · 🏆 Podio del Torneo'
   }
 ];
 
@@ -1619,10 +1619,12 @@ function generateMatch(players, options = {}) {
       actingVotes: {},            // voterPlayerId -> targetPlayerId
       radarVotes: {},             // voterPlayerId -> targetSuspectPlayerId (Etapa 3)
       finalBets: {},              // voterPlayerId -> guessedPlayerId (Etapa 4)
+      notebooksByPlayer: {},      // playerId -> { generalNotes, clueNotes, entries } (100 % privado hasta Etapa 5)
+      notebookVotes: {},          // voterPlayerId -> targetPlayerId (votado en Etapa 5)
       activeDuel: null,           // { p1Id, p2Id, endsAt }
       timerEndsAt: null,          // timestamp ms para cronómetro compartido en vivo
       timerLabel: '',
-      roundScores: null           // Se calcula al llegar a Etapa 5 (ENDED)
+      roundScores: null           // Se calcula y actualiza en Etapa 5 (ENDED)
     },
     solution: {
       culpritSuspectId,
@@ -1759,6 +1761,29 @@ function computeRoundScores(match) {
       addPts(sol.accomplicePlayerId, 250, '¡Victoria Criminal! Protegiste con éxito al Autor');
       if (!v || !v.hitAccomplice) {
         addPts(sol.accomplicePlayerId, 100, 'Sombra Perfecta: nadie descubrió tu complicidad');
+      }
+    }
+  }
+
+  // 6. Etapa 5: Votación final a «La Libreta Más Elaborada»
+  const nbVotes = g.notebookVotes || {};
+  const nbTally = {};
+  for (const [voterId, targetId] of Object.entries(nbVotes)) {
+    if (voterId !== targetId && scores[voterId] && scores[targetId]) {
+      addPts(voterId, 30, 'Votar en el premio a la Libreta Más Elaborada');
+      nbTally[targetId] = (nbTally[targetId] || 0) + 1;
+      addPts(targetId, 40, 'Voto recibido por los detalles de tu Libreta');
+    }
+  }
+  let maxNbVotes = 0;
+  for (const c of Object.values(nbTally)) {
+    if (c > maxNbVotes) maxNbVotes = c;
+  }
+  if (maxNbVotes > 0) {
+    for (const [pid, count] of Object.entries(nbTally)) {
+      if (count === maxNbVotes) {
+        addPts(pid, 120, '¡Premio Sherlock a la Libreta Más Elaborada!');
+        scores[pid].medals.push('📓 Libreta Más Elaborada');
       }
     }
   }

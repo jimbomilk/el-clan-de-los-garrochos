@@ -65,6 +65,7 @@ function saveRoomsSnapshotSync() {
           options: room.options,
           history: room.history,
           leaderboard: room.leaderboard,
+          roundScoreHistory: room.roundScoreHistory || {},
           players: room.players,
           match: room.match,
           createdAt: room.createdAt,
@@ -231,6 +232,86 @@ function getLanAddresses() {
 }
 
 /**
+ * Sanitiza y limita el tamaño de la libreta enviada por un jugador,
+ * calculando además un índice objetivo de detalle (elaborationScore) para gamificar los apuntes.
+ */
+function sanitizeNotebookPayload(rawNb, validSuspectIds) {
+  const nb = rawNb && typeof rawNb === 'object' ? rawNb : {};
+  const generalNotes = String(nb.generalNotes || '').slice(0, 1200);
+  const clueNotes = String(nb.clueNotes || '').slice(0, 800);
+  const rawEntries = nb.entries && typeof nb.entries === 'object' ? nb.entries : {};
+  const entries = {};
+
+  let detailUnits = 0;
+  if (generalNotes.trim().length >= 15) detailUnits += Math.min(4, Math.ceil(generalNotes.trim().length / 40));
+  if (clueNotes.trim().length >= 10) detailUnits += Math.min(3, Math.ceil(clueNotes.trim().length / 35));
+
+  for (const sid of validSuspectIds) {
+    const e = rawEntries[sid];
+    if (!e || typeof e !== 'object') continue;
+    const status = ['unknown', 'prime', 'discarded'].includes(e.status)
+      ? e.status
+      : e.discarded
+      ? 'discarded'
+      : 'unknown';
+    const quirk = String(e.quirk || '').slice(0, 120);
+    const alibiVerdict = ['neutral', 'credible', 'lie'].includes(e.alibiVerdict)
+      ? e.alibiVerdict
+      : 'neutral';
+    const linkedIds = Array.isArray(e.linkedIds)
+      ? e.linkedIds.filter((id) => id !== sid && validSuspectIds.includes(id)).slice(0, 12)
+      : [];
+    const details = String(e.details !== undefined ? e.details : e.text || '').slice(0, 500);
+
+    if (status !== 'unknown') detailUnits += 1;
+    if (quirk.trim().length >= 3) detailUnits += 1;
+    if (alibiVerdict !== 'neutral') detailUnits += 1;
+    if (linkedIds.length > 0) detailUnits += Math.min(2, linkedIds.length);
+    if (details.trim().length >= 8) detailUnits += Math.min(3, Math.ceil(details.trim().length / 30));
+
+    entries[sid] = {
+      status,
+      quirk,
+      alibiVerdict,
+      linkedIds,
+      details
+    };
+  }
+
+  return {
+    generalNotes,
+    clueNotes,
+    entries,
+    detailUnits,
+    updatedAt: Date.now()
+  };
+}
+
+/**
+ * Recalcula limpiamente los puntos de la ronda actual y reconstruye el Ranking General
+ * acumulado a partir de `roundScoreHistory` (evita doble suma cuando llegan votos a libretas en Etapa 5).
+ */
+function recalculateEndedRoundAndLeaderboard(room) {
+  if (!room.match) return;
+  if (!room.roundScoreHistory) room.roundScoreHistory = {};
+  const roundScores = computeRoundScores(room.match);
+  room.match.gamification.roundScores = roundScores;
+  room.roundScoreHistory[room.match.roundNumber] = roundScores;
+
+  const freshLb = {};
+  for (const rScores of Object.values(room.roundScoreHistory)) {
+    for (const [pid, sc] of Object.entries(rScores || {})) {
+      if (!freshLb[pid]) freshLb[pid] = { totalPoints: 0, medals: [] };
+      freshLb[pid].totalPoints += sc.points || 0;
+      if (sc.medals && sc.medals.length > 0) {
+        freshLb[pid].medals.push(...sc.medals);
+      }
+    }
+  }
+  room.leaderboard = freshLb;
+}
+
+/**
  * Determina si quien hace la petición tiene autoridad judicial (El Juez o la Juez / Fiscal,
  * o el Director de Sala únicamente cuando el anfitrión NO participa como jugador).
  */
@@ -357,9 +438,13 @@ function buildPlayerView(room, token) {
         missionDone: Boolean(g.missionDoneByPlayer[viewer.id]),
         actingVote: g.actingVotes[viewer.id] || '',
         radarVote: g.radarVotes[viewer.id] || '',
-        finalBet: g.finalBets[viewer.id] || ''
+        finalBet: g.finalBets[viewer.id] || '',
+        notebookVote: (g.notebookVotes && g.notebookVotes[viewer.id]) || ''
       }
     : null;
+
+  // Durante PLAYING solo el propio autor recibe su libreta sincronizada (100 % privada)
+  const myNotebook = viewer && g.notebooksByPlayer ? g.notebooksByPlayer[viewer.id] || null : null;
 
   const view = {
     ...base,
@@ -376,6 +461,7 @@ function buildPlayerView(room, token) {
     })),
     myAssignment,
     myGamification,
+    myNotebook,
     gamificationPublic: {
       readyCount: Object.keys(g.readyByPlayer).length,
       totalPlayers: room.players.length,
@@ -395,9 +481,38 @@ function buildPlayerView(room, token) {
   };
 
   if (room.status === 'ENDED') {
+    const nbVotes = g.notebookVotes || {};
+    const nbVoteCounts = {};
+    for (const tid of Object.values(nbVotes)) {
+      nbVoteCounts[tid] = (nbVoteCounts[tid] || 0) + 1;
+    }
+
+    const notebooksGallery = m.publicRoster.map((r) => {
+      const nb = (g.notebooksByPlayer && g.notebooksByPlayer[r.playerId]) || {
+        generalNotes: '',
+        clueNotes: '',
+        entries: {},
+        detailUnits: 0
+      };
+      return {
+        playerId: r.playerId,
+        playerName: r.playerName,
+        characterCode: r.characterCode,
+        characterTitle: r.characterTitle,
+        isInvestigator: r.isInvestigator,
+        votesReceived: nbVoteCounts[r.playerId] || 0,
+        detailUnits: nb.detailUnits || 0,
+        generalNotes: nb.generalNotes || '',
+        clueNotes: nb.clueNotes || '',
+        entries: nb.entries || {}
+      };
+    });
+
     view.reveal = {
       solution: m.solution,
       roundScores: g.roundScores || {},
+      notebooksGallery,
+      totalNotebookVotes: Object.keys(nbVotes).length,
       allRoles: m.publicRoster.map((r) => {
         const a = m.assignments[r.playerId];
         const rs = (g.roundScores && g.roundScores[r.playerId]) || {
@@ -781,7 +896,8 @@ const server = http.createServer(async (req, res) => {
             missionDone: Boolean(g.missionDoneByPlayer[lp.id]),
             actingVote: g.actingVotes[lp.id] || '',
             radarVote: g.radarVotes[lp.id] || '',
-            finalBet: g.finalBets[lp.id] || ''
+            finalBet: g.finalBets[lp.id] || '',
+            notebookVote: (g.notebookVotes && g.notebookVotes[lp.id]) || ''
           }
         });
       }
@@ -1055,21 +1171,71 @@ const server = http.createServer(async (req, res) => {
           hitAccomplice
         };
         room.match.stage = 5;
-        const roundScores = computeRoundScores(room.match);
-        room.match.gamification.roundScores = roundScores;
+        room.status = 'ENDED';
+        recalculateEndedRoundAndLeaderboard(room);
+        broadcastRoom(room);
+        return sendJson(res, 200, buildPlayerView(room, token));
+      }
 
-        // Acumular puntos y medallas en el Ranking General del Torneo Familiar
-        for (const [pid, sc] of Object.entries(roundScores)) {
-          if (!room.leaderboard[pid]) {
-            room.leaderboard[pid] = { totalPoints: 0, medals: [] };
-          }
-          room.leaderboard[pid].totalPoints += sc.points;
-          if (sc.medals && sc.medals.length > 0) {
-            room.leaderboard[pid].medals.push(...sc.medals);
-          }
+      // Guardar apuntes detallados de la Libreta Privada (durante la partida, 100 % privado hasta Etapa 5)
+      if (req.method === 'POST' && action === 'save-notebook') {
+        if (!room.match || room.status !== 'PLAYING') {
+          return sendJson(res, 400, { error: 'La libreta solo se edita mientras la partida está en curso.' });
+        }
+        const body = await readJsonBody(req);
+        let actor = null;
+        if (body.localAuth && token === room.hostToken) {
+          const lp = room.players.find((p) => p.isLocalPass && p.id === body.localAuth.playerId);
+          if (lp && lp.pin && lp.pin === String(body.localAuth.pin).trim()) actor = lp;
+        } else {
+          actor = room.players.find((p) => !p.isLocalPass && p.token === token) || null;
+        }
+        if (!actor) {
+          return sendJson(res, 403, { error: 'Jugador no autenticado.' });
         }
 
-        room.status = 'ENDED';
+        const validSuspectIds = room.match.publicRoster
+          .filter((r) => !r.isInvestigator)
+          .map((r) => r.playerId);
+
+        if (!room.match.gamification.notebooksByPlayer) {
+          room.match.gamification.notebooksByPlayer = {};
+        }
+        const cleanNb = sanitizeNotebookPayload(body.notebook, validSuspectIds);
+        room.match.gamification.notebooksByPlayer[actor.id] = cleanNb;
+        room.updatedAt = Date.now();
+        scheduleSnapshotSave();
+        // No hacemos broadcastRoom para no interrumpir al resto y mantener privacidad absoluta
+        return sendJson(res, 200, { ok: true, detailUnits: cleanNb.detailUnits });
+      }
+
+      // Votar la «Libreta Más Elaborada» en Etapa 5 (status === 'ENDED')
+      if (req.method === 'POST' && action === 'vote-notebook') {
+        if (!room.match || room.status !== 'ENDED') {
+          return sendJson(res, 400, { error: 'La votación de libretas se abre al dictarse sentencia en la Etapa 5.' });
+        }
+        const body = await readJsonBody(req);
+        let actor = null;
+        if (body.localAuth && token === room.hostToken) {
+          const lp = room.players.find((p) => p.isLocalPass && p.id === body.localAuth.playerId);
+          if (lp && lp.pin && lp.pin === String(body.localAuth.pin).trim()) actor = lp;
+        } else {
+          actor = room.players.find((p) => !p.isLocalPass && p.token === token) || null;
+        }
+        if (!actor) {
+          return sendJson(res, 403, { error: 'Jugador no autenticado.' });
+        }
+
+        const targetId = String(body.targetPlayerId || '');
+        if (!targetId || targetId === actor.id || !room.match.assignments[targetId]) {
+          return sendJson(res, 400, { error: 'Elige la libreta de otro participante para votar.' });
+        }
+
+        if (!room.match.gamification.notebookVotes) {
+          room.match.gamification.notebookVotes = {};
+        }
+        room.match.gamification.notebookVotes[actor.id] = targetId;
+        recalculateEndedRoundAndLeaderboard(room);
         broadcastRoom(room);
         return sendJson(res, 200, buildPlayerView(room, token));
       }
