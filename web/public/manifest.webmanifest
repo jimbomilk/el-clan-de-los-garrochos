@@ -1,7 +1,7 @@
 {
   "name": "El Clan de los Garrochos",
   "short_name": "Garrochos",
-  "description": "Juego multijugador de intriga, política corrupta, oficios locos y deducción en vivo.",
+  "description": "Juego multijugador de intriga, política corrupta, personalidades peculiares y deducción en vivo.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#08090d",

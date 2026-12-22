@@ -685,8 +685,8 @@ function renderAssignmentCards(assignment, isModal = false) {
     cardBHtml = `
       <div class="sealed-envelope" onclick="state.openedEnvB=true; render();">
         ${getWaxSealSvg('B')}
-        <h3 class="gold-text">SOBRE B · TU OFICIO LOCO OBLIGATORIO</h3>
-        <p class="muted" style="margin:0;">Toca el lacre para ver cómo debes actuar (¡da hasta +200 pts!)</p>
+        <h3 class="gold-text">SOBRE B · TU RASGO DE PERSONALIDAD PECULIAR</h3>
+        <p class="muted" style="margin:0;">Toca el lacre para ver tu manía obligatoria (¡da hasta +200 pts!)</p>
       </div>
     `;
   } else {
@@ -703,11 +703,11 @@ function renderAssignmentCards(assignment, isModal = false) {
     cardBHtml = `
       <div class="card">
         <div class="env-header">
-          <span class="badge badge-gold">🎭 SOBRE B · OFICIO OBLIGATORIO</span>
+          <span class="badge badge-gold">🎭 SOBRE B · RASGO DE PERSONALIDAD</span>
           <span class="points-chip">🎭 Compite por el Óscar (+200 pts)</span>
         </div>
-        <h3 class="gold-text" style="font-size:1.2rem;">🎪 ${esc(b.title)}</h3>
-        <p class="muted" style="margin-bottom:6px;">Profesión fingida: <strong>${esc(b.job)}</strong></p>
+        <h3 class="gold-text" style="font-size:1.2rem;">🎭 ${esc(b.title)}</h3>
+        <p class="muted" style="margin-bottom:6px;">Manía / Peculiaridad: <strong>${esc(b.job)}</strong></p>
         <div class="trait-cards">${traitPills}</div>
       </div>
     `;
@@ -877,7 +877,7 @@ function renderGuidedStagePanel(room) {
           canAdvance1
             ? `
             <button class="btn btn-justice btn-block" type="button" style="margin-top:10px; padding:12px;" onclick="advanceStage(2)">
-              ➡️ Pasar Todos a la ETAPA 2: Rueda de Presentaciones y Oficios
+              ➡️ Pasar Todos a la ETAPA 2: Presentaciones y Personalidades
             </button>
           `
             : `<p class="muted" style="margin:6px 0 0; font-size:0.83rem;">Cuando estéis listos, La Jueza Honrada iniciará la Etapa 2.</p>`
@@ -889,7 +889,7 @@ function renderGuidedStagePanel(room) {
     `;
   }
 
-  // === ETAPA 2: RUEDA DE PRESENTACIONES (20s) + VOTO AL ÓSCAR DEL MEJOR OFICIO ===
+  // === ETAPA 2: RUEDA DE PRESENTACIONES (20s) + VOTO AL ÓSCAR A LA MEJOR INTERPRETACIÓN ===
   if (st === 2) {
     const voteTiles = suspectsOnly
       .filter((s) => s.playerId !== room.me?.id)
@@ -913,7 +913,7 @@ function renderGuidedStagePanel(room) {
           <div class="card card-justice">
             <h4>⚖️ Panel de Ritmo de La Jueza (Etapa 2)</h4>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-outline" type="button" style="flex:1;" onclick="startSharedTimer(25, 'Turno de presentación con Oficio Loco (25 s)')">
+              <button class="btn btn-outline" type="button" style="flex:1;" onclick="startSharedTimer(25, 'Turno de presentación con Rasgo Peculiar (25 s)')">
                 ⏱️ Lanzar Turno de 25 s
               </button>
               ${
@@ -938,7 +938,7 @@ function renderGuidedStagePanel(room) {
               «Señoría, soy <strong>${esc(myA.envelopeA.title)}</strong> (${esc(myA.envelopeA.identity)}) y cuando desapareció ${esc(artifactLabel)}: <strong>${esc(myG.alibi || 'estaba en el salón')}</strong>».
             </p>
             <p class="gold-text" style="margin:0; font-size:0.88rem;">
-              🎪 <strong>¡Dilo actuando como ${esc(myA.envelopeB.title)}!</strong> (${esc(myA.envelopeB.traits[0])})
+              🎭 <strong>¡Dilo con tu rasgo «${esc(myA.envelopeB.title)}»!</strong> (${esc(myA.envelopeB.traits[0])})
             </p>
           </div>
         `
@@ -947,11 +947,11 @@ function renderGuidedStagePanel(room) {
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <h3>🎭 Vota al Óscar del Mejor Oficio</h3>
+          <h3>🎭 Vota al Óscar a la Mejor Interpretación</h3>
           <span class="points-chip">${myG.actingVote ? '✅ +30 pts ganados' : '🎁 +30 pts por votar'}</span>
         </div>
         <p class="muted" style="margin-bottom:6px;">
-          Toca al familiar que más te esté haciendo reír con su oficio (${gp.actingVotesCount} votos emitidos; puedes cambiar tu voto en cualquier momento):
+          Toca al familiar que más te esté haciendo reír con su rasgo de personalidad (${gp.actingVotesCount} votos emitidos; puedes cambiar tu voto en cualquier momento):
         </p>
         <div class="vote-grid">${voteTiles}</div>
       </div>
@@ -1555,8 +1555,8 @@ function renderHome() {
           <div style="display:flex; align-items:center; gap:10px;">
             <div style="width:60px; height:50px; flex-shrink:0;">${getPortraitSvg('S9')}</div>
             <div>
-              <strong style="color:#6ee7b7;">4. Oficios Locos + Torneo de Puntos</strong>
-              <div class="muted" style="font-size:0.82rem;">Cada sospechoso finge un oficio disparatado toda la partida. ¡En las 5 etapas ganáis puntos y medallas para el Ranking Familiar!</div>
+              <strong style="color:#6ee7b7;">4. Manías Locas + Torneo de Puntos</strong>
+              <div class="muted" style="font-size:0.82rem;">A cada sospechoso le aflora un rasgo de personalidad peculiar y gracioso toda la partida. ¡En las 5 etapas ganáis puntos y medallas para el Ranking!</div>
             </div>
           </div>
         </div>
@@ -1857,7 +1857,7 @@ function renderPlayingOrEnded(room) {
             <button class="btn btn-outline btn-block" type="button" style="padding:5px 8px; font-size:0.76rem;" onclick="toggleDiscardSuspect('${esc(s.playerId)}')">
               ${n.discarded ? '↩️ Quitar Sello' : '❌ Estampar DESCARTADO'}
             </button>
-            <input id="note-inp-${esc(s.playerId)}" class="note-input" type="text" placeholder="Notas, oficio, contactos…" value="${esc(n.text || '')}" oninput="saveNote('${esc(s.playerId)}', { text: this.value })" />
+            <input id="note-inp-${esc(s.playerId)}" class="note-input" type="text" placeholder="Notas, manía, contactos…" value="${esc(n.text || '')}" oninput="saveNote('${esc(s.playerId)}', { text: this.value })" />
           </div>
         `;
       })

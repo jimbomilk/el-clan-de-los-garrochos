@@ -4,10 +4,10 @@
 // - 10 Escándalos / Pruebas robadas distintas
 // - 8 Giros Judiciales especiales de ronda
 // - 19 Personajes sospechosos (El Político Poderoso siempre en mesa + rotación del resto)
-// - 28 Oficios cómicos (Sobre B) con rotación sin repetición entre rondas
+// - 28 Rasgos y Manías de Personalidad graciosos (Sobre B) con rotación sin repetición entre rondas
 // - 16 Tipos de vínculos cruzados dinámicos con importes, horas y lugares variables
 // - Generador matemático multi-estructura de Pistas Judiciales (solución única 100 % verificada)
-// - Memoria de sala (history) para no repetir escándalo, jueza, personaje ni oficio del jugador
+// - Memoria de sala (history) para no repetir escándalo, jueza, personaje ni rasgo del jugador
 
 'use strict';
 
@@ -118,7 +118,7 @@ const ROUND_TWISTS = [
   {
     id: 'TWIST_COARTADA',
     title: 'GIRO JUDICIAL: LA HORA CRÍTICA (02:15 H)',
-    rule: 'El robo ocurrió exactamente a las 02:15 de la madrugada. Todos los sospechosos deben improvisar dónde estaban a esa hora manteniendo su oficio obligatorio.'
+    rule: 'El robo ocurrió exactamente a las 02:15 de la madrugada. Todos los sospechosos deben improvisar dónde estaban a esa hora manteniendo su rasgo de personalidad obligatorio.'
   },
   {
     id: 'TWIST_DELATOR',
@@ -143,7 +143,7 @@ const ROUND_TWISTS = [
   {
     id: 'TWIST_ULTIMO_MINUTO',
     title: 'GIRO JUDICIAL: ALEGATO FINAL DE 20 SEGUNDOS',
-    rule: 'Antes de que la Jueza Honrada dicte sentencia, los dos o tres principales sospechosos tendrán 20 segundos de alegato final sin salirse de su oficio loco.'
+    rule: 'Antes de que la Jueza Honrada dicte sentencia, los dos o tres principales sospechosos tendrán 20 segundos de alegato final sin perder su rasgo de personalidad.'
   },
   {
     id: 'TWIST_TESTIGO_CRUZADO',
@@ -164,11 +164,11 @@ const STAGES_META = [
   },
   {
     stage: 2,
-    shortName: '2. Rueda de Oficios',
-    title: 'ETAPA 2 · PRESENTACIONES LOCAS Y VOTO AL MEJOR ACTOR',
+    shortName: '2. Personalidades',
+    title: 'ETAPA 2 · PRESENTACIONES CON RASGOS PECULIARES Y VOTO AL ÓSCAR',
     speakAloud:
-      'Por turnos de 20 segundos, cada sospechoso se presenta ante La Jueza Honrada diciendo qué personaje es y cuál es su coartada… ¡INTERPRETANDO YA SU OFICIO LOCO DEL SOBRE B! Votad en el móvil quién actúa mejor.',
-    pointsTip: '🎭 +30 pts por votar · Hasta +200 pts al Óscar del Mejor Oficio'
+      'Por turnos de 20 segundos, cada sospechoso se presenta ante La Jueza Honrada diciendo qué personaje es y cuál es su coartada… ¡ACTUANDO YA CON SU RASGO DE PERSONALIDAD DEL SOBRE B! Votad en el móvil quién lo interpreta mejor.',
+    pointsTip: '🎭 +30 pts por votar · Hasta +200 pts al Óscar a la Mejor Interpretación'
   },
   {
     stage: 3,
@@ -198,16 +198,16 @@ const STAGES_META = [
 
 const SECRET_MISSIONS_SUSPECT = [
   'Cuela en voz alta el Rumor de tu Sobre A durante la conversación como si fuera una gran pista.',
-  'Hazle una pregunta directa e incómoda a otro sospechoso sin salirte ni un segundo de tu oficio loco.',
-  'Consigue arrancar risas a por lo menos dos familiares exagerando tu oficio del Sobre B.',
+  'Hazle una pregunta directa e incómoda a otro sospechoso sin perder ni un segundo tu rasgo peculiar del Sobre B.',
+  'Consigue arrancar risas a por lo menos dos personas exagerando tu rasgo de personalidad del Sobre B.',
   'Menciona públicamente a uno de tus contactos reales del Sobre A para poner a prueba si lo admite o lo niega.',
   'Pide a La Jueza Honrada en voz alta que enfrente en un careo a dos sospechosos concretos.',
-  'Reacciona con indignación teatral (manteniendo tu oficio) cuando se lea en voz alta la Pista Judicial 1.'
+  'Reacciona con indignación teatral (manteniendo tu manía o rasgo) cuando se lea en voz alta la Pista Judicial 1.'
 ];
 
 const SECRET_MISSIONS_JUSTICE = [
   'Obliga a dos sospechosos a mirarse a los ojos y confirmar si se conocen o si uno de los dos miente.',
-  'Recuerda a un sospechoso que no puede salirse de su oficio loco mientras responde a tu pregunta.',
+  'Recuerda a un sospechoso que no puede abandonar su rasgo peculiar de personalidad mientras responde a tu pregunta.',
   'Resume en voz alta para toda la mesa quiénes siguen encajando tras cruzar las declaraciones con la Pista 1.'
 ];
 
@@ -691,286 +691,286 @@ const SUSPECT_TEMPLATES = [
   }
 ];
 
-// 28 Oficios y Comportamientos Cómicos (Sobre B)
+// 28 Rasgos y Manías Peculiares de Personalidad (Sobre B — encajan con cualquier personaje sin contradicciones)
 const JOBS_POOL = [
   {
     id: 'B1',
-    title: 'EL CANTANTE DE ÓPERA',
-    job: 'Cantante lírico profesional',
+    title: 'DELIRIO DE ÓPERA',
+    job: 'Cuando se pone nervioso solo sabe expresarse cantando como un tenor',
     traits: [
-      'Tienes que cantar absolutamente todas tus frases con voz de ópera.',
+      'Tienes que cantar absolutamente todas tus frases con tono operístico.',
       'Si alguien te interrumpe, tienes que cantar todavía más fuerte.',
       'Cuando te acusan o te indignas, improvisas un aria dramática.'
     ]
   },
   {
     id: 'B2',
-    title: 'EL PERRO HUMANO',
-    job: 'Adiestrador canino',
+    title: 'TIC CANINO INCONTROLABLE',
+    job: 'Sufre un extraño reflejo nervioso que le hace ladrar al hablar',
     traits: [
-      'Tienes que ladrar al terminar cada frase.',
-      'Si alguien dice «perro», tienes que agacharte o poner postura canina.',
-      'Si alguien te acusa directamente, responde primero con tres ladridos.'
+      'Tienes que soltar un ladrido al terminar cada frase.',
+      'Si alguien dice «perro», te agachas o pones gesto de perrito alerta.',
+      'Si alguien te acusa directamente, respondes primero con tres ladridos.'
     ]
   },
   {
     id: 'B3',
-    title: 'EL LIMPIADOR OBSESIVO',
-    job: 'Especialista en desinfección',
+    title: 'MANIÁTICO EXTREMO DE LA LIMPIEZA',
+    job: 'Fobia obsesiva a los gérmenes, al desorden y a la suciedad',
     traits: [
-      'Limpias superficies imaginarias constantemente mientras hablas.',
-      'No soportas ver objetos desalineados en la mesa: debes colocarlos rectos.',
+      'Frotas y limpias superficies imaginarias constantemente mientras hablas.',
+      'No soportas ver objetos torcidos en la mesa: debes alinearlos al milímetro.',
       'Si alguien dice «trapos sucios» o «sucio», interrumpes escandalizado hablando de higiene.'
     ]
   },
   {
     id: 'B4',
-    title: 'EL GANGOSO DE LA RADIO',
-    job: 'Locutor nocturno',
+    title: 'GANGOSO CRÓNICO Y REPETITIVO',
+    job: 'Congestión nasal perpetua con eco nervioso al final de las frases',
     traits: [
-      'Hablas siempre con voz gangosa.',
-      'Te tocas la punta de la nariz antes de empezar cada respuesta.',
-      'Cuando te pones nervioso, repites dos veces la última palabra.'
+      'Hablas durante toda la partida con voz muy gangosa.',
+      'Te tocas la punta de la nariz justo antes de empezar cada respuesta.',
+      'Cuando te pones nervioso, repites dos veces la última palabra… palabra.'
     ]
   },
   {
     id: 'B5',
-    title: 'EL VETERINARIO EXÓTICO',
-    job: 'Veterinario de fauna salvaje',
+    title: 'OBSESIONADO CON LOS ANIMALES',
+    job: 'Lo compara absolutamente todo con la naturaleza y los bichos',
     traits: [
-      'Cada vez que oigas el nombre de un animal, das un pequeño salto.',
-      'Metes comparaciones con animales en todas tus conversaciones.',
+      'Cada vez que escuches el nombre de un animal, das un pequeño bote en el sitio.',
+      'Comparas a los demás sospechosos con animales en todas tus intervenciones.',
       'Si alguien dice «gato» o «rata», imitas su sonido al instante.'
     ]
   },
   {
     id: 'B6',
-    title: 'EL ARGENTINO INTERNACIONAL',
-    job: 'Agente VIP de viajes',
+    title: 'COSMOPOLITA ARGENTINO-INGLÉS',
+    job: 'Presumido crónico de sus viajes que mezcla tres idiomas sin venir a cuento',
     traits: [
       'Hablas con acento argentino mezclando inglés y alguna palabra en chino («ni hao», «xie xie»).',
-      'Dices «che» y «mirá vos» constantemente.',
-      'Presumes en cada turno de haber viajado a un país distinto.'
+      'Dices «che» y «escuchame una cosita» constantemente.',
+      'Presumes en cada turno de una anécdota tuya en un país exótico distinto.'
     ]
   },
   {
     id: 'B7',
-    title: 'EL VIDENTE MÍSTICO',
-    job: 'Tarotista y médium',
+    title: 'SUPERSTICIOSO CON «VISIONES»',
+    job: 'Cree percibir presencias del más allá en plena conversación',
     traits: [
       'Te dan «visiones» repentinas cerrando los ojos en mitad de una frase.',
-      'Saludas o hablas brevemente con espíritus invisibles en la sala.',
-      'Antes de responder algo comprometido dices que debes consultar a tus espíritus.'
+      'Saludas o miras de reojo a espíritus invisibles detrás de los demás.',
+      'Antes de contestar algo comprometido dices que debes consultar a tus espíritus.'
     ]
   },
   {
     id: 'B8',
-    title: 'EL ARISTÓCRATA INGLÉS',
-    job: 'Coleccionista de arte británico',
+    title: 'ESNOB ARISTOCRÁTICO INGLÉS',
+    job: 'Aires de realeza británica que considera plebeyos a todos los presentes',
     traits: [
       'Mezclas expresiones en inglés («Oh my!», «How vulgar!», «Indeed») todo el tiempo.',
-      'Miras a todos con aires de superioridad aristocrática.',
-      'Sostienes una taza de té imaginaria levantando el meñique.'
+      'Miras a todos por encima del hombro con aires de superioridad.',
+      'Sostienes una taza de té imaginaria levantando siempre el dedo meñique.'
     ]
   },
   {
     id: 'B9',
-    title: 'EL FLAMENCO PURO',
-    job: 'Bailaor de tablao',
+    title: 'ALMA FLAMENCA INCONTROLABLE',
+    job: 'Le sale el duende y el compás cada vez que sube la tensión',
     traits: [
-      'Arrancas a dar palmas cuando alguien dice algo interesante.',
-      'Marcas un giro o postura flamenca al escuchar «político» o «jueza».',
-      'Usas expresiones como «¡ole ahí!», «¡qué arte!» u «¡ozú!» en cada frase.'
+      'Arrancas a dar palmas flamencas cuando alguien revela algo jugoso.',
+      'Marcas un giro de muñecas o postura flamenca al escuchar «político» o «jueza».',
+      'Usas expresiones como «¡ole ahí!», «¡qué arte!» u «¡ozú qué ruina!» en cada frase.'
     ]
   },
   {
     id: 'B10',
-    title: 'EL FILÓSOFO EXISTENCIAL',
-    job: 'Profesor de filosofía',
+    title: 'INTENSITO EXISTENCIAL',
+    job: 'Incapaz de dar una respuesta simple sin filosofar sobre el universo',
     traits: [
       'Nunca contestas con un «sí» o un «no» directo.',
-      'Empiezas tus reflexiones con «La verdadera pregunta es…».',
-      'Conviertes cualquier pregunta sencilla en un debate existencial.'
+      'Empiezas todas tus intervenciones diciendo: «La verdadera pregunta es…».',
+      'Conviertes cualquier pregunta policial sencilla en un dilema existencial profundo.'
     ]
   },
   {
     id: 'B11',
-    title: 'EL TARTAMUDO DRAMÁTICO',
-    job: 'Actor de teatro trágico',
+    title: 'DRAMÁTICO DE TELENOVELA',
+    job: 'Vive cualquier comentario como la escena final de un culebrón trágico',
     traits: [
-      'Repites la primera sílaba al arrancar tus frases.',
-      'Exageras cualquier emoción llevándote la mano a la frente.',
-      'Cuando alguien te acusa formalmente, finges un desmayo dramático.'
+      'Repites la primera sílaba al arrancar tus frases por pura emoción.',
+      'Exageras cada gesto llevándote el dorso de la mano a la frente.',
+      'Cuando alguien te acusa formalmente, finges un amago de desmayo dramático.'
     ]
   },
   {
     id: 'B12',
-    title: 'EL SUBASTADOR VELOZ',
-    job: 'Subastador de arte',
+    title: 'TASADOR VELOZ COMPULSIVO',
+    job: 'Habla a mil por hora y le pone precio en dinero a todo lo que ve',
     traits: [
-      'Hablas rapidísimo como si estuvieras cerrando una puja.',
-      'Terminas tus intervenciones diciendo «¡Adjudicado a la una, a las dos y a las tres!».',
-      'Tasas en voz alta el precio imaginario de cosas que llevan los demás.'
+      'Hablas rapidísimo como si tuvieras muchísima prisa por cerrar un trato.',
+      'Terminas tus argumentos diciendo «¡Adjudicado a la una, a las dos y a las tres!».',
+      'Tasas en voz alta el precio imaginario de la ropa u objetos de los demás.'
     ]
   },
   {
     id: 'B13',
-    title: 'EL COACH DE GIMNASIO',
-    job: 'Entrenador personal extremo',
+    title: 'FANÁTICO DEL «MINDSET» Y EL GYM',
+    job: 'Adicto a las frases motivacionales y a entrenar en cualquier sitio',
     traits: [
-      'Gritas «¡Vamos equipo, sin excusas!» para animar los interrogatorios.',
-      'Estiras músculos o haces flexiones de brazos mientras escuchas.',
-      'Llamas «campeón» o «máquina» incluso a la Jueza Honrada.'
+      'Sueltas «¡Vamos equipo, mentalidad de tiburón!» en pleno interrogatorio.',
+      'Estiras músculos o haces repeticiones de brazos mientras escuchas.',
+      'Llamas «bro», «campeón» o «máquina» incluso a La Jueza Honrada.'
     ]
   },
   {
     id: 'B14',
-    title: 'EL CHEF FRANCÉS',
-    job: 'Chef de alta cocina',
+    title: 'GOURMET AFRANCESADO',
+    job: 'Deformación culinaria: lo explica todo con metáforas de alta cocina',
     traits: [
-      'Hablas con acento francés («Oh là là», «Sacré bleu», «Mon Dieu»).',
-      'Explicas cualquier sospecha como si fuera una receta de cocina.',
-      'Besas las puntas de tus dedos («¡Magnifique!») cuando escuchas una buena pista.'
+      'Hablas con acento francés afectado («Oh là là», «Sacré bleu», «Mon Dieu»).',
+      'Analizas las coartadas como si fueran salsas, guisos o puntos de cocción.',
+      'Besas las puntas de tus dedos («¡Magnifique!») cuando una pista te convence.'
     ]
   },
   {
     id: 'B15',
-    title: 'EL ESPÍA DE SERIE B',
-    job: 'Agente secreto torpe',
+    title: 'PARANOICO CONSPIRANOICO',
+    job: 'Convencido de que las paredes oyen y de que todo el mundo le espía',
     traits: [
-      'Hablas susurrando y mirando hacia los lados con paranoia.',
-      'Hablas hacia el cuello de tu ropa como si tuvieras un micro oculto («Central, informo»).',
-      'Dices «eso es alto secreto» antes de responder cosas obvias.'
+      'Hablas susurrando con misterio y mirando hacia ambos lados con desconfianza.',
+      'Murmuras hacia el cuello de tu camisa como si llevaras un micro oculto («Central, me copian»).',
+      'Dices «eso es información clasificada» antes de responder cualquier obviedad.'
     ]
   },
   {
     id: 'B16',
-    title: 'EL HOMBRE DEL TIEMPO',
-    job: 'Meteorólogo de televisión',
+    title: 'OBSESO DE LAS BORRASCAS',
+    job: 'Explica los estados de ánimo y los líos como si fueran partes meteorológicos',
     traits: [
-      'Dibujas anticiclones y borrascas en el aire como si tuvieras un mapa detrás.',
-      'Describes las tensiones de la sala con términos climáticos («chubascos de mentiras»).',
-      'Declaras «alerta roja» cada vez que hay un careo.'
+      'Dibujas anticiclones y frentes en el aire con las manos mientras te explicas.',
+      'Describes las tensiones de la sala como «borrasca de mentiras» o «frente tormentoso».',
+      'Declaras «¡alerta roja!» cada vez que empieza un careo.'
     ]
   },
   {
     id: 'B17',
-    title: 'EL COMENTARISTA DE FÚTBOL',
-    job: 'Narrador deportivo de radio',
+    title: 'FOROFO FUTBOLERO DEL VAR',
+    job: 'Vive cualquier discusión como la prórroga de una final de Champions',
     traits: [
-      'Narras las acusaciones como si fueran una jugada de gol en el minuto 90.',
-      'Pides el «VAR judicial» haciendo el cuadrado con las manos cuando dudas de alguien.',
-      'Celebras las pistas cantando un mini «¡Goooool de la justicia!».'
+      'Comentas las acusaciones con emoción de jugada de gol en el minuto 90.',
+      'Pides el «¡VAR judicial!» dibujando una pantalla cuadrada con los dedos cuando dudas de alguien.',
+      'Celebras las pistas cantando un breve «¡Goooool de la verdad!».'
     ]
   },
   {
     id: 'B18',
-    title: 'EL INFLUENCER EN DIRECTO',
-    job: 'Streamer de redes sociales',
+    title: 'ADICTO AL DIRECTO Y AL SELFIE',
+    job: 'Necesita retransmitir su vida a unos seguidores imaginarios las 24 horas',
     traits: [
-      'Sujetas un móvil imaginario grabándote en selfie mientras hablas.',
-      'Empiezas diciendo «¡Hola mi gente!» y pides «dadle a like y suscribíos».',
-      'Preguntas al «chat imaginario» si creen que el otro miente.'
+      'Sostienes un móvil imaginario grabándote en modo selfie mientras hablas.',
+      'Saludas diciendo «¡Hola mi gente!» y recuerdas «dadle a like y comentad».',
+      'Preguntas en voz alta a tu «chat imaginario» si creen que el otro miente.'
     ]
   },
   {
     id: 'B19',
-    title: 'EL HIPOCONDRÍACO',
-    job: 'Catador de prospectos médicos',
+    title: 'HIPOCONDRÍACO EXTREMO',
+    job: 'Convencido de padecer diez dolencias rarísimas al mismo tiempo',
     traits: [
-      'Te tomas el pulso en la muñeca constantemente cuando te preguntan.',
-      'Te quejas de un síntoma rarísimo nuevo en cada intervención.',
-      'Pides que nadie se acerque a menos de un metro porque «hay corrientes».'
+      'Te tomas el pulso en la muñeca o el cuello constantemente cuando te interrogan.',
+      'Te quejas de un síntoma absurdo distinto en cada intervención.',
+      'Pides que no te hablen de cerca porque «hay corrientes y baja la tensión».'
     ]
   },
   {
     id: 'B20',
-    title: 'EL VENDEDOR DE TELETIENDA',
-    job: 'Presentador de madrugada',
+    title: 'ENCANTADOR DE TELETIENDA',
+    job: 'Vende absolutamente cualquier excusa como si fuera una oferta irrepetible',
     traits: [
-      'Hablas con sonrisa exagerada como si vendieras un producto milagroso.',
+      'Hablas con sonrisa comercial exagerada y tono de anuncio nocturno.',
       'Dices «¡Pero espere, aún hay más!» a mitad de cada explicación.',
-      'Terminas ofreciendo un «2x1 si llaman en los próximos cinco minutos».'
+      'Terminas tus frases prometiendo «garantía total sin compromiso».'
     ]
   },
   {
     id: 'B21',
-    title: 'EL MILITAR DE CUARTEL',
-    job: 'Sargento instructor retirado',
+    title: 'MARCIAL Y CUADRICULADO',
+    job: 'Manía de disciplina cuartelera, protocolos rígidos y saludo firme',
     traits: [
-      'Te cuadras con saludo militar cada vez que te habla la Jueza Honrada.',
-      'Empiezas y terminas tus frases con «¡Señoría, sí, Señoría!» o «¡Cambio y corto!».',
-      'Dices las horas en formato militar («a las cero dos cientos horas»).'
+      'Te pones firme con saludo marcial cada vez que te dirige la palabra la Jueza.',
+      'Empiezas o cierras tus frases con «¡Señoría, sí, Señoría!» o «¡Cambio y corto!».',
+      'Dices siempre las horas en formato táctico («a las cero dos quince horas»).'
     ]
   },
   {
     id: 'B22',
-    title: 'EL GUÍA TURÍSTICO',
-    job: 'Guía de autobús con paraguas',
+    title: 'ANFITRIÓN DE EXCURSIÓN',
+    job: 'Trata a toda la sala como turistas despistados a los que hay que guiar',
     traits: [
-      'Levantas la mano como si sujetaras un banderín para que el grupo no se pierda.',
-      'Señalas a los demás diciendo «a nuestra derecha podemos admirar a…».',
-      'Recuerdas a todos que «no olviden pasar por la tienda de recuerdos al salir».'
+      'Levantas el brazo como sujetando un banderín invisible para que te presten atención.',
+      'Señalas a los demás diciendo «a nuestra derecha podemos contemplar a…».',
+      'Pides al grupo «que nadie se separe ni toque las pruebas expuestas».'
     ]
   },
   {
     id: 'B23',
-    title: 'EL RAPERO IMPROVISADOR',
-    job: 'Freestyler urbano',
+    title: 'RIMADOR COMPULSIVO',
+    job: 'Le resulta físicamente imposible hablar sin marcar ritmo y buscar rimas',
     traits: [
-      'Marcas ritmo con la cabeza y las manos («yeah, yeah, escuchen esto»).',
-      'Intentas que el final de tus frases tenga al menos una rima.',
-      'Sueltas un «¡pum!» haciendo gesto de soltar el micrófono al terminar.'
+      'Marcas el compás con la cabeza y las manos al hablar («yeah, atención a esto»).',
+      'Intentas que el final de cada intervención tenga al menos un pareado que rime.',
+      'Cierras tus respuestas haciendo el gesto de soltar el micrófono («¡pum!»).'
     ]
   },
   {
     id: 'B24',
-    title: 'EL ABUELO CEBOLLETA',
-    job: 'Cronista nostálgico',
+    title: 'NOSTÁLGICO «EN MIS TIEMPOS»',
+    job: 'Todo le parece peor que hace cuarenta años y sigue pensando en pesetas',
     traits: [
-      'Empiezas contando «en mis tiempos esto no pasaba…».',
-      'Te desvías dos segundos recordando cuánto costaban antes las cosas en pesetas.',
-      'Pides que te hablen más alto poniéndote la mano en la oreja («¿cómo dices?»).'
+      'Arrancas tus frases con «en mis tiempos esto no pasaba…».',
+      'Calculas cualquier cifra o soborno pasándolo indignado a «millones de pesetas».',
+      'Pones la mano detrás de la oreja diciendo «¿eh?, ¡habla más alto!» cuando te acusan.'
     ]
   },
   {
     id: 'B25',
-    title: 'EL CRÍTICO GASTRONÓMICO',
-    job: 'Inspector de guía Michelin',
+    title: 'SIBARITA QUISQUILLOSO',
+    job: 'Cata el ambiente y juzga las palabras como si fueran un vino gran reserva',
     traits: [
-      'Hueles el aire como si cataras un vino reserva antes de opinar.',
-      'Puntúas las coartadas de los demás del 1 al 10 por su «textura y retrogusto».',
-      'Dices que una excusa «está cruda o le falta sal» cuando no te convence.'
+      'Olfateas el aire con gesto refinado antes de dar tu opinión.',
+      'Puntúas las coartadas de los demás del 1 al 10 por su «cuerpo y retrogusto».',
+      'Dices que una versión «está muy verde o poco hecha» cuando dudas de alguien.'
     ]
   },
   {
     id: 'B26',
-    title: 'EL PIRATA DEL CARIBE',
-    job: 'Capitán de navío antiguo',
+    title: 'ALMA DE CORSARIO',
+    job: 'Se cree en la cubierta de un galeón rodeado de traidores y tesoros',
     traits: [
-      'Cierras o guiñas un ojo como si llevaras parche y sueltas algún «¡Arrr, grumete!».',
-      'Llamas «el botín» o «el cofre» a los documentos desaparecidos.',
-      'Amenazas en broma con mandar «por la borda» a quien mienta.'
+      'Guiñas un ojo como si llevaras parche y sueltas algún «¡Arrr, marinero!».',
+      'Llamas siempre «el botín» o «el cofre» a las pruebas desaparecidas.',
+      'Amenazas en broma con mandar «a caminar por la tabla» a quien te contradiga.'
     ]
   },
   {
     id: 'B27',
-    title: 'EL DIRECTOR DE CINE',
-    job: 'Cineasta de autor',
+    title: 'PELICULERO DE HOLLYWOOD',
+    job: 'Ve toda su vida como el rodaje de una superproducción ganadora del Óscar',
     traits: [
-      'Encuadras a los demás haciendo un rectángulo con tus pulgares e índices.',
-      'Gritas «¡Corten, repitamos esa toma con más emoción!» cuando alguien duda.',
-      'Hablas de la iluminación y del «guion» de la sala.'
+      'Encuadras la cara de los demás haciendo un rectángulo con pulgares e índices.',
+      'Exclamas «¡Corten! ¡Repitamos eso con más dramatismo!» cuando alguien titubea.',
+      'Te quejas de que «la iluminación no favorece tu perfil bueno».'
     ]
   },
   {
     id: 'B28',
-    title: 'EL ZEN ULTRARRELAJADO',
-    job: 'Maestro de meditación y yoga',
+    title: 'ZEN ULTRARRELAJADO',
+    job: 'Paz espiritual extrema e inalterable incluso en medio de un escándalo penal',
     traits: [
-      'Hablas con voz lentísima, suave y pacífica juntando las palmas («Namasté»).',
-      'Pides a todos hacer una respiración profunda cuando alguien levanta la voz.',
-      'Hablas del «karma» y las «energías chakras» de cada sospechoso.'
+      'Hablas con voz lentísima, suave y pausada juntando las palmas («Namasté»).',
+      'Pides a todos hacer una respiración profunda cada vez que alguien alza la voz.',
+      'Analizas quién es culpable según «su aura y sus chakras bloqueados».'
     ]
   }
 ];
@@ -1596,7 +1596,7 @@ function generateMatch(players, options = {}) {
       `1. EL CLAN Y EL POLÍTICO: ${politicoPlayer ? politicoPlayer.name : 'Uno de los presentes'} interpreta a «EL POLÍTICO PODEROSO», un alto cargo corrupto al que el Clan de los Garrochos ayuda a ocultar sus trapos sucios (${scandal.artifact}).${entourageLine}`,
       `2. LA TRAICIÓN DE ANOCHE: Alguien de esta misma sala traicionó el pacto en secreto y se apoderó de ${scandal.artifact} (ayudado desde dentro por un Cómplice que no llegó a verle la cara).`,
       `3. LA REDADA JUDICIAL: Justo ahora ha irrumpido ${juezaPlayer.name} como «LA JUEZA HONRADA»${fiscalPlayer ? ` (junto a ${fiscalPlayer.name} como «EL FISCAL ANTICORRUPCIÓN»)` : ''}, incorruptible, cerrando las puertas hasta descubrir quién tiene las pruebas.`,
-      `4. DISFRAZ Y TORNEO: Todos los sospechosos ocultan trapos sucios y deben actuar toda la partida con su Oficio Loco (Sobre B). ¡Seguid las 5 Etapas en pantalla para sumar puntos y ganar el Torneo Familiar!`
+      `4. MANÍAS Y TORNEO: Por la presión del interrogatorio, a cada sospechoso le aflora hoy un Rasgo de Personalidad peculiar y gracioso (Sobre B) que debe mantener toda la partida. ¡Seguid las 5 Etapas en pantalla para sumar puntos y ganar el Torneo Familiar!`
     ]
   };
 
@@ -1662,14 +1662,14 @@ function computeRoundScores(match) {
     }
   }
 
-  // 2. Etapa 2: Votos de actuación cómica (Óscar al Mejor Oficio)
+  // 2. Etapa 2: Votos de actuación cómica (Óscar a la Mejor Interpretación)
   const actingTally = {};
   for (const [voterId, targetId] of Object.entries(g.actingVotes)) {
     if (voterId !== targetId && scores[voterId]) {
-      addPts(voterId, 30, 'Votar al Mejor Oficio en Etapa 2');
+      addPts(voterId, 30, 'Votar a la Mejor Interpretación en Etapa 2');
       if (scores[targetId]) {
         actingTally[targetId] = (actingTally[targetId] || 0) + 1;
-        addPts(targetId, 40, 'Aplauso recibido por tu actuación de Oficio');
+        addPts(targetId, 40, 'Aplauso recibido por clavar tu Rasgo de Personalidad');
       }
     }
   }
@@ -1680,8 +1680,8 @@ function computeRoundScores(match) {
   if (maxActingVotes > 0) {
     for (const [pid, count] of Object.entries(actingTally)) {
       if (count === maxActingVotes) {
-        addPts(pid, 100, '¡Ganador del Óscar Familiar al Mejor Oficio!');
-        scores[pid].medals.push('🎭 Óscar al Mejor Oficio');
+        addPts(pid, 100, '¡Ganador del Óscar Familiar a la Mejor Interpretación!');
+        scores[pid].medals.push('🎭 Óscar a la Mejor Interpretación');
       }
     }
   }
