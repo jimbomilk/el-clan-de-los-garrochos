@@ -928,12 +928,12 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 400, { error: 'No hay una partida activa.' });
         }
         const body = await readJsonBody(req);
-        // El/La Juez y Fiscal siempre puede avanzar etapa; el anfitrión también puede pasar de Etapa 1 a 2 para arrancar la mesa
+        // Tanto El/La Juez (y Fiscal) como el Anfitrión de la sala pueden avanzar las etapas públicas (1 -> 2 -> 3 -> 4)
         const allowed =
           hasJudicialAuthority(room, token, body.localAuth) ||
-          (token === room.hostToken && room.match.stage === 1);
+          token === room.hostToken;
         if (!allowed) {
-          return sendJson(res, 403, { error: 'Solo el Juez o la Juez puede avanzar a la siguiente etapa.' });
+          return sendJson(res, 403, { error: 'Solo el Juez o la Juez (o el anfitrión de la sala) puede avanzar a la siguiente etapa.' });
         }
 
         const nextStage = Math.min(4, Math.max(1, Number(body.targetStage || room.match.stage + 1)));

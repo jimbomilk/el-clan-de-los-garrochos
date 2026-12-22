@@ -916,13 +916,9 @@ function renderGuidedStagePanel(room) {
               <button class="btn btn-outline" type="button" style="flex:1;" onclick="startSharedTimer(25, 'Turno de presentación con Rasgo Peculiar (25 s)')">
                 ⏱️ Lanzar Turno de 25 s
               </button>
-              ${
-                room.canControlJustice
-                  ? `<button class="btn btn-justice" type="button" style="flex:2;" onclick="advanceStage(3)">
-                      ➡️ Terminar Presentaciones y Abrir PISTA 1 (Etapa 3)
-                    </button>`
-                  : ''
-              }
+              <button class="btn btn-justice" type="button" style="flex:2;" onclick="advanceStage(3)">
+                ➡️ Terminar Presentaciones y Abrir PISTA 1 (Etapa 3)
+              </button>
             </div>
           </div>
         `
@@ -1036,10 +1032,10 @@ function renderGuidedStagePanel(room) {
       </div>
 
       ${
-        room.canControlJustice
+        room.canControlJustice || room.isHost
           ? `
           <div class="card card-justice">
-            <h4>⚖️ Control del Juez o la Juez</h4>
+            <h4>⚖️ Control de Etapa (Juez / Anfitrión)</h4>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-outline" type="button" style="flex:1;" onclick="startSharedTimer(90, 'Ronda libre de preguntas (90 s)')">
                 ⏱️ Debate 90 s
@@ -1183,6 +1179,29 @@ function renderGuidedStagePanel(room) {
       `;
     }
 
+    // Si el Juez es otra persona (o es un jugador "Sin Móvil"), indicarlo claramente en Etapa 4 para que nadie se quede sin saber quién dicta sentencia
+    let judgeReminderHtml = '';
+    if (!room.canControlJustice) {
+      const judges = room.publicRoster.filter((r) => r.isInvestigator);
+      const judgeNames = judges.map((j) => j.playerName).join(' y ');
+      const localJudge = (room.localPassPlayers || []).find((lp) => lp.isInvestigator);
+      judgeReminderHtml = `
+        <div class="card card-justice" style="margin-top:12px;">
+          <h4>⚖️ Esperando la Sentencia Oficial</h4>
+          <p class="muted" style="margin:0;">
+            En esta ronda el mazo lo tiene <strong>${esc(judgeNames)}</strong> (<em>EL JUEZ / LA JUEZ</em>). Cuando terminen los careos, dictará sentencia desde su pantalla.
+          </p>
+          ${
+            localJudge
+              ? `<button class="btn btn-justice btn-block" type="button" style="margin-top:10px;" onclick="openLocalPassPrompt('${esc(localJudge.id)}')">
+                  📱 Abrir Panel de Sentencia de ${esc(localJudge.name)} (Juez sin móvil)
+                </button>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
     return `
       ${liveTimerHtml}
       <div class="grid-2">
@@ -1204,6 +1223,7 @@ function renderGuidedStagePanel(room) {
       }
       <div style="margin-top:12px;">${juryBetHtml}</div>
       ${judgeStage4Html}
+      ${judgeReminderHtml}
     `;
   }
 
@@ -1716,6 +1736,7 @@ function renderPlayingOrEnded(room) {
   `;
 
   // 2. Caja guía: QUÉ HACER AHORA EN LA MESA + PUNTOS EN JUEGO
+  const judgesList = (room.publicRoster || []).filter((r) => r.isInvestigator).map((r) => r.playerName).join(' y ');
   const stageGuideHtml = `
     <div class="stage-guide-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
@@ -1723,6 +1744,7 @@ function renderPlayingOrEnded(room) {
         ${curMeta.pointsTip ? `<span class="points-chip">${esc(curMeta.pointsTip)}</span>` : ''}
       </div>
       <p style="margin:0; font-size:0.9rem;">🗣️ <strong>Qué hacer ahora:</strong> ${esc(curMeta.speakAloud || '')}</p>
+      ${judgesList ? `<div class="muted" style="font-size:0.8rem; margin-top:6px;">⚖️ <strong>El / La Juez en esta ronda:</strong> <span class="gold-text">${esc(judgesList)}</span></div>` : ''}
     </div>
   `;
 
