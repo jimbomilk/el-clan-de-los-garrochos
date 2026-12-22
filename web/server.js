@@ -231,7 +231,7 @@ function getLanAddresses() {
 }
 
 /**
- * Determina si quien hace la petición tiene autoridad judicial (La Jueza Honrada / Fiscal,
+ * Determina si quien hace la petición tiene autoridad judicial (El Juez o la Juez / Fiscal,
  * o el Director de Sala únicamente cuando el anfitrión NO participa como jugador).
  */
 function hasJudicialAuthority(room, token, localAuth = null) {
@@ -243,13 +243,13 @@ function hasJudicialAuthority(room, token, localAuth = null) {
     return true;
   }
 
-  // 2. Jugador con móvil propio que es La Jueza Honrada o El Fiscal
+  // 2. Jugador con móvil propio que es El Juez o la Juez o El Fiscal
   const viewer = room.players.find((p) => !p.isLocalPass && p.token === token);
   if (viewer && room.match.assignments[viewer.id]?.isInvestigator) {
     return true;
   }
 
-  // 3. Jugador local ("Sin Móvil") que es La Jueza Honrada / Fiscal autenticándose con su PIN privado
+  // 3. Jugador local ("Sin Móvil") que es El Juez o la Juez / Fiscal autenticándose con su PIN privado
   if (token === room.hostToken && localAuth && localAuth.playerId && localAuth.pin) {
     const lp = room.players.find((p) => p.isLocalPass && p.id === localAuth.playerId);
     if (lp && lp.pin && lp.pin === String(localAuth.pin).trim()) {
@@ -833,7 +833,7 @@ const server = http.createServer(async (req, res) => {
         }
         if (room.players.length < 4) {
           return sendJson(res, 400, {
-            error: 'Se necesitan al menos 4 jugadores en la sala (1 Jueza Honrada y al menos 3 sospechosos).'
+            error: 'Se necesitan al menos 4 jugadores en la sala (1 Juez y al menos 3 sospechosos).'
           });
         }
 
@@ -928,12 +928,12 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 400, { error: 'No hay una partida activa.' });
         }
         const body = await readJsonBody(req);
-        // La Jueza/Fiscal siempre puede avanzar etapa; el anfitrión también puede pasar de Etapa 1 a 2 para arrancar la mesa
+        // El/La Juez y Fiscal siempre puede avanzar etapa; el anfitrión también puede pasar de Etapa 1 a 2 para arrancar la mesa
         const allowed =
           hasJudicialAuthority(room, token, body.localAuth) ||
           (token === room.hostToken && room.match.stage === 1);
         if (!allowed) {
-          return sendJson(res, 403, { error: 'Solo La Jueza Honrada puede avanzar a la siguiente etapa.' });
+          return sendJson(res, 403, { error: 'Solo el Juez o la Juez puede avanzar a la siguiente etapa.' });
         }
 
         const nextStage = Math.min(4, Math.max(1, Number(body.targetStage || room.match.stage + 1)));
@@ -962,7 +962,7 @@ const server = http.createServer(async (req, res) => {
         }
         const body = await readJsonBody(req);
         if (!hasJudicialAuthority(room, token, body.localAuth) && token !== room.hostToken) {
-          return sendJson(res, 403, { error: 'Solo La Jueza Honrada o el anfitrión pueden iniciar el cronómetro.' });
+          return sendJson(res, 403, { error: 'Solo el Juez o la Juez o el anfitrión pueden iniciar el cronómetro.' });
         }
         const seconds = Math.min(300, Math.max(10, Number(body.seconds || 30)));
         room.match.gamification.timerEndsAt = Date.now() + seconds * 1000;
@@ -981,7 +981,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, buildPlayerView(room, token));
       }
 
-      // Desbloquear Pista Judicial (EXCLUSIVO de La Jueza Honrada / Fiscal, o Director no jugador)
+      // Desbloquear Pista Judicial (EXCLUSIVO del Juez o la Juez / Fiscal, o Director no jugador)
       if (req.method === 'POST' && action === 'unlock-clue') {
         if (!room.match || room.status !== 'PLAYING') {
           return sendJson(res, 400, { error: 'No hay una partida activa.' });
@@ -989,7 +989,7 @@ const server = http.createServer(async (req, res) => {
         const body = await readJsonBody(req);
         if (!hasJudicialAuthority(room, token, body.localAuth)) {
           return sendJson(res, 403, {
-            error: 'Solo La Jueza Honrada (o el Fiscal Anticorrupción) tiene autoridad para desbloquear pistas judiciales.'
+            error: 'Solo el Juez o la Juez (o el Fiscal Anticorrupción) tiene autoridad para desbloquear pistas judiciales.'
           });
         }
         const clue = room.match.clues.find((c) => c.id === Number(body.clueId));
@@ -1000,7 +1000,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, buildPlayerView(room, token));
       }
 
-      // Dictar Sentencia Final (EXCLUSIVO de La Jueza Honrada / Fiscal, o Director no jugador)
+      // Dictar Sentencia Final (EXCLUSIVO del Juez o la Juez / Fiscal, o Director no jugador)
       if (req.method === 'POST' && action === 'verdict') {
         if (!room.match || room.status !== 'PLAYING') {
           return sendJson(res, 400, { error: 'No hay una partida en curso.' });
@@ -1008,7 +1008,7 @@ const server = http.createServer(async (req, res) => {
         const body = await readJsonBody(req);
         if (!hasJudicialAuthority(room, token, body.localAuth)) {
           return sendJson(res, 403, {
-            error: 'Solo La Jueza Honrada tiene autoridad para dictar sentencia oficial.'
+            error: 'Solo el Juez o la Juez tiene autoridad para dictar sentencia oficial.'
           });
         }
 

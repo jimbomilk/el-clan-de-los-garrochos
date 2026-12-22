@@ -7,7 +7,7 @@
 // - 28 Rasgos y Manías de Personalidad graciosos (Sobre B) con rotación sin repetición entre rondas
 // - 16 Tipos de vínculos cruzados dinámicos con importes, horas y lugares variables
 // - Generador matemático multi-estructura de Pistas Judiciales (solución única 100 % verificada)
-// - Memoria de sala (history) para no repetir escándalo, jueza, personaje ni rasgo del jugador
+// - Memoria de sala (history) para no repetir escándalo, juez, personaje ni rasgo del jugador
 
 'use strict';
 
@@ -41,70 +41,70 @@ const SCANDAL_CASES = [
     name: 'OPERACIÓN CARPETA NEGRA',
     artifact: 'la Carpeta Negra de Suiza',
     synopsis:
-      'El Clan de los Garrochos custodiaba en una cámara acorazada la «Carpeta Negra» con las cuentas en Ginebra del Político Poderoso. Anoche alguien la sustrajo justo antes de la llegada de la Jueza Honrada.'
+      'El Clan de los Garrochos custodiaba en una cámara acorazada la «Carpeta Negra» con las cuentas en Ginebra del Político Poderoso. Anoche alguien la sustrajo justo antes de la llegada del Juez o la Juez.'
   },
   {
     id: 'CASE_CINTAS',
     name: 'OPERACIÓN MICRO OCULTO',
     artifact: 'las Cintas del Reservado',
     synopsis:
-      'Los Garrochos grabaron y escondieron los audios donde el Político Poderoso ordenaba amañar contratos y comprar silencios. Las grabaciones han desaparecido del club privado y la Jueza Honrada ha cerrado las puertas.'
+      'Los Garrochos grabaron y escondieron los audios donde el Político Poderoso ordenaba amañar contratos y comprar silencios. Las grabaciones han desaparecido del club privado y el Juez o la Juez ha cerrado las puertas.'
   },
   {
     id: 'CASE_PENDRIVE',
     name: 'OPERACIÓN PELOTAZO',
     artifact: 'el Pendrive de las Recalificaciones',
     synopsis:
-      'El clan guardaba para el Político un pendrive cifrado con todos los sobornos urbanísticos de la costa. Alguien de la sala lo tiene en su poder mientras la Jueza Honrada toma declaración.'
+      'El clan guardaba para el Político un pendrive cifrado con todos los sobornos urbanísticos de la costa. Alguien de la sala lo tiene en su poder mientras el Juez o la Juez toma declaración.'
   },
   {
     id: 'CASE_LIBRO',
     name: 'OPERACIÓN LIBRO MAYOR',
     artifact: 'el Libro Contable B del Senador',
     synopsis:
-      'El cuaderno manuscrito donde los Garrochos apuntaban cada maletín blanqueado para el Político Corrupto se ha esfumado del despacho secreto horas antes del registro de la Jueza Honrada.'
+      'El cuaderno manuscrito donde los Garrochos apuntaban cada maletín blanqueado para el Político Corrupto se ha esfumado del despacho secreto horas antes del registro del Juez o la Juez.'
   },
   {
     id: 'CASE_FOTOS',
     name: 'OPERACIÓN GALA CLANDESTINA',
     artifact: 'los Negativos de la Finca',
     synopsis:
-      'Los Garrochos ocultaban las fotografías comprometedoras de una cumbre ilegal del Político con empresarios y mafiosos. Alguien ha robado el sobre lacrado y la Jueza Honrada exige respuestas.'
+      'Los Garrochos ocultaban las fotografías comprometedoras de una cumbre ilegal del Político con empresarios y mafiosos. Alguien ha robado el sobre lacrado y el Juez o la Juez exige respuestas.'
   },
   {
     id: 'CASE_MOVIL',
     name: 'OPERACIÓN TELÉFONO FANTASMA',
     artifact: 'el Móvil Encriptado del Político',
     synopsis:
-      'Para evitar un pinchazo judicial, el Político entregó su teléfono secreto al Clan de los Garrochos. Esta mañana la caja fuerte apareció vacía y la Jueza Honrada ha citado a todos los sospechosos.'
+      'Para evitar un pinchazo judicial, el Político entregó su teléfono secreto al Clan de los Garrochos. Esta mañana la caja fuerte apareció vacía y el Juez o la Juez ha citado a todos los sospechosos.'
   },
   {
     id: 'CASE_TESTIGOS',
     name: 'OPERACIÓN SILENCIO COMPRADO',
     artifact: 'la Lista de Testigos Sobornados',
     synopsis:
-      'El documento con los nombres reales de quienes los Garrochos pagaron para salvar al Político de su anterior juicio ha sido sustraído desde dentro. La Jueza Honrada está a un paso de destaparlo todo.'
+      'El documento con los nombres reales de quienes los Garrochos pagaron para salvar al Político de su anterior juicio ha sido sustraído desde dentro. El Juez o la Juez está a un paso de destaparlo todo.'
   },
   {
     id: 'CASE_ADUANAS',
     name: 'OPERACIÓN MUELLE NOCTURNO',
     artifact: 'las Actas Secretas del Puerto',
     synopsis:
-      'El Político concedió permisos portuarios ilegales a los Garrochos a cambio de ocultar comisiones millonarias. Las actas firmadas han desaparecido y la Jueza Honrada lidera el interrogatorio.'
+      'El Político concedió permisos portuarios ilegales a los Garrochos a cambio de ocultar comisiones millonarias. Las actas firmadas han desaparecido y el Juez o la Juez lidera el interrogatorio.'
   },
   {
     id: 'CASE_TESTAMENTO',
     name: 'OPERACIÓN TESTAFERRO',
     artifact: 'las Escrituras de las Empresas Pantalla',
     synopsis:
-      'Los Garrochos camuflaban mansiones y terrenos del Político bajo sociedades fantasma. Alguien se ha llevado las escrituras originales justo cuando interviene la Jueza Honrada.'
+      'Los Garrochos camuflaban mansiones y terrenos del Político bajo sociedades fantasma. Alguien se ha llevado las escrituras originales justo cuando interviene el Juez o la Juez.'
   },
   {
     id: 'CASE_EMERGENCIA',
     name: 'OPERACIÓN CONTRATO EXPRÉS',
     artifact: 'el Dossier de Facturas Falsas',
     synopsis:
-      'El Político adjudicó contratos millonarios a dedo a través del Clan de los Garrochos. El dossier con las firmas reales ha volado de la caja fuerte en vísperas de la vista con la Jueza Honrada.'
+      'El Político adjudicó contratos millonarios a dedo a través del Clan de los Garrochos. El dossier con las firmas reales ha volado de la caja fuerte en vísperas de la vista con el Juez o la Juez.'
   }
 ];
 
@@ -113,7 +113,7 @@ const ROUND_TWISTS = [
   {
     id: 'TWIST_CAREO',
     title: 'GIRO JUDICIAL: CAREOS OBLIGATORIOS',
-    rule: 'En esta partida, cada vez que la Jueza Honrada desbloquee una pista deberá elegir a dos sospechosos para que se miren a los ojos y confirmen o nieguen en 30 segundos si se conocen.'
+    rule: 'En esta partida, cada vez que el Juez o la Juez desbloquee una pista deberá elegir a dos sospechosos para que se miren a los ojos y confirmen o nieguen en 30 segundos si se conocen.'
   },
   {
     id: 'TWIST_COARTADA',
@@ -123,12 +123,12 @@ const ROUND_TWISTS = [
   {
     id: 'TWIST_DELATOR',
     title: 'GIRO JUDICIAL: CLEMENCIA AL SOPLÓN',
-    rule: 'La Jueza Honrada anuncia que quien destape una mentira real sobre las relaciones de otro sospechoso quedará libre de sospecha moral ante el juzgado.'
+    rule: 'El Juez o la Juez anuncia que quien destape una mentira real sobre las relaciones de otro sospechoso quedará libre de sospecha moral ante el juzgado.'
   },
   {
     id: 'TWIST_SOMBRA',
     title: 'GIRO JUDICIAL: PACTO ROTO EN EL CLAN',
-    rule: 'El Político Poderoso tiene derecho a señalar públicamente a mitad de partida a un sospechoso del que desconfíe para obligarle a defenderse ante la Jueza.'
+    rule: 'El Político Poderoso tiene derecho a señalar públicamente a mitad de partida a un sospechoso del que desconfíe para obligarle a defenderse ante el Juez o la Juez.'
   },
   {
     id: 'TWIST_RUMOR',
@@ -143,12 +143,12 @@ const ROUND_TWISTS = [
   {
     id: 'TWIST_ULTIMO_MINUTO',
     title: 'GIRO JUDICIAL: ALEGATO FINAL DE 20 SEGUNDOS',
-    rule: 'Antes de que la Jueza Honrada dicte sentencia, los dos o tres principales sospechosos tendrán 20 segundos de alegato final sin perder su rasgo de personalidad.'
+    rule: 'Antes de que el Juez o la Juez dicte sentencia, los dos o tres principales sospechosos tendrán 20 segundos de alegato final sin perder su rasgo de personalidad.'
   },
   {
     id: 'TWIST_TESTIGO_CRUZADO',
     title: 'GIRO JUDICIAL: CADENA DE CONTACTOS',
-    rule: 'La Jueza empezará interrogando al Político Poderoso, y cada persona interrogada señalará a uno de sus conocidos reales (o inventados) para que declare a continuación.'
+    rule: 'El Juez o la Juez empezará interrogando al Político Poderoso, y cada persona interrogada señalará a uno de sus conocidos reales (o inventados) para que declare a continuación.'
   }
 ];
 
@@ -167,7 +167,7 @@ const STAGES_META = [
     shortName: '2. Personalidades',
     title: 'ETAPA 2 · PRESENTACIONES CON RASGOS PECULIARES Y VOTO AL ÓSCAR',
     speakAloud:
-      'Por turnos de 20 segundos, cada sospechoso se presenta ante La Jueza Honrada diciendo qué personaje es y cuál es su coartada… ¡ACTUANDO YA CON SU RASGO DE PERSONALIDAD DEL SOBRE B! Votad en el móvil quién lo interpreta mejor.',
+      'Por turnos de 20 segundos, cada sospechoso se presenta ante El Juez o la Juez diciendo qué personaje es y cuál es su coartada… ¡ACTUANDO YA CON SU RASGO DE PERSONALIDAD DEL SOBRE B! Votad en el móvil quién lo interpreta mejor.',
     pointsTip: '🎭 +30 pts por votar · Hasta +200 pts al Óscar a la Mejor Interpretación'
   },
   {
@@ -175,7 +175,7 @@ const STAGES_META = [
     shortName: '3. Pista 1 y Radar',
     title: 'ETAPA 3 · PISTA JUDICIAL 1, MISIONES Y RADAR DE SOSPECHA',
     speakAloud:
-      '¡Se ha abierto la Pista Judicial 1! La Jueza interroga sobre quién tiene relación con quién en la sala. Cumple tu Misión Secreta (+100 pts) y vota en el Radar quién te parece más sospechoso.',
+      '¡Se ha abierto la Pista Judicial 1! El Juez o la Juez interroga sobre quién tiene relación con quién en la sala. Cumple tu Misión Secreta (+100 pts) y vota en el Radar quién te parece más sospechoso.',
     pointsTip: '🎯 +100 pts Misión · 🌡️ +120 pts si aciertas (o +150 pts al Culpable si pasa desapercibido)'
   },
   {
@@ -183,7 +183,7 @@ const STAGES_META = [
     shortName: '4. Pista 2 y Careos',
     title: 'ETAPA 4 · PISTA JUDICIAL 2, CAREO CARA A CARA Y APUESTA FINAL',
     speakAloud:
-      '¡Abierta la Pista Judicial 2! Con las Pistas 1 y 2 solo hay 1 culpable posible si destapáis las mentiras. La Jueza lanza un Careo Cara a Cara de 45 s y TODOS hacéis vuestra Apuesta Secreta Final antes del mazo.',
+      '¡Abierta la Pista Judicial 2! Con las Pistas 1 y 2 solo hay 1 culpable posible si destapáis las mentiras. El Juez o la Juez lanza un Careo Cara a Cara de 45 s y TODOS hacéis vuestra Apuesta Secreta Final antes del mazo.',
     pointsTip: '🗳️ +250 pts Inocentes si aciertan · +300 pts Cómplice si deduce a su Jefe'
   },
   {
@@ -191,7 +191,7 @@ const STAGES_META = [
     shortName: '5. Sentencia y Podio',
     title: 'ETAPA 5 · SENTENCIA DEL MAZO, REVELACIÓN Y RANKING FAMILIAR',
     speakAloud:
-      'La Jueza Honrada ha dictado sentencia. ¡Descubrid quién tenía las pruebas, quién ganó las medallas de la ronda y cómo queda la Clasificación General de la familia!',
+      'El Juez o la Juez ha dictado sentencia. ¡Descubrid quién tenía las pruebas, quién ganó las medallas de la ronda y cómo queda la Clasificación General de la familia!',
     pointsTip: '🏆 Reparto de puntos y medallas del Torneo Familiar'
   }
 ];
@@ -201,7 +201,7 @@ const SECRET_MISSIONS_SUSPECT = [
   'Hazle una pregunta directa e incómoda a otro sospechoso sin perder ni un segundo tu rasgo peculiar del Sobre B.',
   'Consigue arrancar risas a por lo menos dos personas exagerando tu rasgo de personalidad del Sobre B.',
   'Menciona públicamente a uno de tus contactos reales del Sobre A para poner a prueba si lo admite o lo niega.',
-  'Pide a La Jueza Honrada en voz alta que enfrente en un careo a dos sospechosos concretos.',
+  'Pide al Juez o la Juez en voz alta que enfrente en un careo a dos sospechosos concretos.',
   'Reacciona con indignación teatral (manteniendo tu manía o rasgo) cuando se lea en voz alta la Pista Judicial 1.'
 ];
 
@@ -221,8 +221,8 @@ const ALIBI_OPTIONS = [
 const INVESTIGATORS = [
   {
     id: 'JUEZA',
-    title: 'LA JUEZA HONRADA',
-    subtitle: 'Magistrada Anticorrupción Incorruptible',
+    title: 'EL JUEZ / LA JUEZ',
+    subtitle: 'Autoridad Judicial Honrada e Incorruptible',
     badge: 'JUSTICIA',
     historyFn: (scandal) =>
       `Llevas años investigando la alianza corrupta entre el Político Poderoso y el Clan de los Garrochos. Hoy has irrumpido en su círculo tras enterarte de que alguien sustrajo ${scandal.artifact}. Nadie ha podido comprarte jamás y vas a esclarecer toda la verdad.`,
@@ -238,18 +238,18 @@ const INVESTIGATORS = [
   {
     id: 'FISCAL',
     title: 'EL FISCAL ANTICORRUPCIÓN',
-    subtitle: 'Mano derecha de la Jueza Honrada',
+    subtitle: 'Mano derecha del Juez o la Juez',
     badge: 'JUSTICIA',
     historyFn: (scandal) =>
-      `Secundas a la Jueza Honrada en la operación contra el Político Poderoso y el Clan de los Garrochos. Tu misión es detectar contradicciones en la red de contactos para localizar ${scandal.artifact}.`,
+      `Secundas al Juez o la Juez en la operación contra el Político Poderoso y el Clan de los Garrochos. Tu misión es detectar contradicciones en la red de contactos para localizar ${scandal.artifact}.`,
     powers: [
       'Puedes interrogar individualmente y contrastar quién conoce realmente a quién.',
       'Puedes lanzar una acusación provisional a mitad de partida para provocar reacciones.',
       'No puedes mirar la pantalla de ningún jugador ni exigir ver sus sobres.',
-      'Deliberas con la Jueza Honrada antes del veredicto definitivo.'
+      'Deliberas con el Juez o la Juez antes del veredicto definitivo.'
     ],
     goalFn: (scandal) =>
-      `Ayudar a la Jueza Honrada a descubrir sin error quién oculta ${scandal.artifact} y quién es su cómplice.`
+      `Ayudar al Juez o la Juez a descubrir sin error quién oculta ${scandal.artifact} y quién es su cómplice.`
   }
 ];
 
@@ -267,7 +267,7 @@ const SUSPECT_TEMPLATES = [
     ],
     secretPools: [
       'Firmaste adjudicaciones ilegales millonarias usando sociedades pantalla del clan.',
-      'Si la Jueza Honrada lee los documentos sustraídos, irás directo a prisión.',
+      'Si el Juez o la Juez lee los documentos sustraídos, irás directo a prisión.',
       'Sospechabas que alguien de los Garrochos quería chantajearte con tus propios papeles.',
       'Mandaste borrar registros oficiales hace 24 horas para cubrir tu rastro.',
       'Prometiste un indulto encubierto a un miembro de la cúpula a cambio de silencio.'
@@ -277,7 +277,7 @@ const SUSPECT_TEMPLATES = [
       'Alguien preguntó ayer por el código del archivo donde se escondían los papeles oficiales.',
       'Dentro del propio clan había división sobre seguir protegiendo al Político.'
     ],
-    goal: 'Impedir que tus trapos sucios queden expuestos ante la Jueza y descubrir quién tiene las pruebas.'
+    goal: 'Impedir que tus trapos sucios queden expuestos ante el Juez o la Juez y descubrir quién tiene las pruebas.'
   },
   {
     id: 'S2',
@@ -290,15 +290,15 @@ const SUSPECT_TEMPLATES = [
     ],
     secretPools: [
       'Conoces de memoria el escondite exacto donde el clan guardaba los papeles del Político.',
-      'Recibiste una llamada anónima anoche advirtiendo de la llegada de la Jueza Honrada.',
+      'Recibiste una llamada anónima anoche advirtiendo de la llegada del Juez o la Juez.',
       'Nunca contaste el verdadero motivo por el que te echaron de la organización.',
       'Guardas rencor personal hacia quienes se quedaron con tu puesto junto al Político.'
     ],
     rumorPools: [
       'Alguien de dentro llevaba meses preparando una traición contra la cúpula de los Garrochos.',
-      'Más de una persona sabía que la Jueza Honrada estaba cerrando el cerco esta semana.'
+      'Más de una persona sabía que el Juez o la Juez estaba cerrando el cerco esta semana.'
     ],
-    goal: 'Recuperar tu prestigio frente al clan sin que la Jueza te culpe de encubrimiento.'
+    goal: 'Recuperar tu prestigio frente al clan sin que el Juez o la Juez te culpe de encubrimiento.'
   },
   {
     id: 'S3',
@@ -340,7 +340,7 @@ const SUSPECT_TEMPLATES = [
       'Había compradores externos dispuestos a pagar una fortuna por los trapos sucios del Político.',
       'Uno de los presentes amenazó con hablar con los tribunales si lo dejaban caer.'
     ],
-    goal: 'Evitar que la Jueza descubra tu papel como testaferro y ocultar tu ruina.'
+    goal: 'Evitar que el Juez o la Juez descubra tu papel como testaferro y ocultar tu ruina.'
   },
   {
     id: 'S5',
@@ -381,7 +381,7 @@ const SUSPECT_TEMPLATES = [
       'Alguien del entorno buscaba copias de documentos privados de la familia y del Senador.',
       'Hay quien finge lealtad al clan mientras negocia por su cuenta a espaldas de todos.'
     ],
-    goal: 'Conseguir que te reconozcan como parte de la familia sin caer ante la Jueza.'
+    goal: 'Conseguir que te reconozcan como parte de la familia sin caer ante el Juez o la Juez.'
   },
   {
     id: 'S7',
@@ -421,7 +421,7 @@ const SUSPECT_TEMPLATES = [
       'Oíste a alguien decir en voz baja: «Con los trapos sucios del Político en la mano, nadie nos tocará».',
       'Alguien entró con mucha prisa por el callejón lateral poco antes de medianoche.'
     ],
-    goal: 'Salir limpio ante la Jueza Honrada y evitar que tus acreedores te hundan.'
+    goal: 'Salir limpio ante el Juez o la Juez y evitar que tus acreedores te hundan.'
   },
   {
     id: 'S9',
@@ -455,7 +455,7 @@ const SUSPECT_TEMPLATES = [
     secretPools: [
       'Posees un recibo antiguo que prueba que usaron bienes familiares sin permiso.',
       'Discutiste duramente con dirigentes del clan por asuntos patrimoniales.',
-      'Temes un embargo judicial si la Jueza mezcla tu apellido con el del Político.'
+      'Temes un embargo judicial si el Juez o la Juez mezcla tu apellido con el del Político.'
     ],
     rumorPools: [
       'Las pruebas desaparecidas no son el único secreto peligroso que escondía el archivo.',
@@ -521,7 +521,7 @@ const SUSPECT_TEMPLATES = [
       'Quien se llevó las pruebas sabía distinguir exactamente los documentos letales de la paja.',
       'Alguien consultó hace poco qué penas acarrea el encubrimiento político.'
     ],
-    goal: 'Evitar tu inhabilitación profesional ante la Jueza Honrada.'
+    goal: 'Evitar tu inhabilitación profesional ante el Juez o la Juez.'
   },
   {
     id: 'S14',
@@ -535,7 +535,7 @@ const SUSPECT_TEMPLATES = [
     secretPools: [
       'Detectaste un desfase de dinero que no notificaste a los jefes por miedo.',
       'Usaste claves privadas para revisar movimientos la víspera de la inspección.',
-      'Temes que una auditoría de la Jueza encuentre tus iniciales en los asientos contables.'
+      'Temes que una auditoría del Juez o la Juez encuentre tus iniciales en los asientos contables.'
     ],
     rumorPools: [
       'Alguien pidió datos concretos de cuentas antiguas pocos días antes de desaparecer las pruebas.',
@@ -554,12 +554,12 @@ const SUSPECT_TEMPLATES = [
     ],
     secretPools: [
       'Falsificaste un viaje oficial para cubrir una reunión nocturna con los Garrochos.',
-      'Sabes que en el ministerio hay pánico por la investigación de la Jueza Honrada.',
+      'Sabes que en el ministerio hay pánico por la investigación del Juez o la Juez.',
       'Recibiste presiones para buscar un culpable rápido fuera del despacho.'
     ],
     rumorPools: [
       'Desde el entorno oficial ya sospechaban que los papeles no estaban seguros en manos del clan.',
-      'Alguien llamó preguntando cuándo exactamente llegaría la orden de la Jueza.'
+      'Alguien llamó preguntando cuándo exactamente llegaría la orden del Juez o la Juez.'
     ],
     goal: 'Salvar tu carrera política y evitar caer arrastrada por el escándalo.'
   },
@@ -590,18 +590,18 @@ const SUSPECT_TEMPLATES = [
     category: 'INVESTIGACION',
     histories: [
       'Durante años diste soplos al Clan de los Garrochos para proteger los asuntos del Político Poderoso, aunque ya estás retirado.',
-      'Conoces los métodos del juzgado y avisaste al círculo de que la Jueza Honrada es imposible de sobornar.'
+      'Conoces los métodos del juzgado y avisaste al círculo de que el Juez o la Juez es imposible de sobornar.'
     ],
     secretPools: [
       'Cobraste favores antiguos por alertar de movimientos judiciales.',
-      'Intentaste averiguar por tu cuenta quién tenía las pruebas antes de que llegara la Jueza.',
+      'Intentaste averiguar por tu cuenta quién tenía las pruebas antes de que llegaral Juez o la Juez.',
       'Tu pensión de retiro no explica tu nivel de vida actual.'
     ],
     rumorPools: [
       'La sustracción fue limpia: quien actuó conocía los tiempos de la investigación judicial.',
-      'La Jueza Honrada recibió un soplo anónimo que aceleró su llegada a esta sala.'
+      'El Juez o la Juez recibió un soplo anónimo que aceleró su llegada a esta sala.'
     ],
-    goal: 'Evitar que tu pasado de chivatazos policiales salga a relucir ante la Jueza.'
+    goal: 'Evitar que tu pasado de chivatazos policiales salga a relucir ante el Juez o la Juez.'
   },
   {
     id: 'S18',
@@ -637,13 +637,13 @@ const SUSPECT_TEMPLATES = [
       'Llevas dos años cobrando un sueldazo público de una oficina a la que no sabrías llegar ni con GPS.',
       'Firmaste sin mirar tres adjudicaciones ilegales para los Garrochos creyendo que eran pases VIP.',
       'Perdiste una carpeta confidencial de tu hermano hace días y le echaste la culpa a un becario.',
-      'Si la Jueza Honrada te pregunta cuáles son las funciones de tu cargo, no tienes ni la menor idea.'
+      'Si el Juez o la Juez te pregunta cuáles son las funciones de tu cargo, no tienes ni la menor idea.'
     ],
     rumorPools: [
       'Alguien te pidió prestado tu sello oficial ayer diciendo que era «para unos papelitos urgentes de tu hermano».',
       'Por tu despacho fantasma pasaban autorizaciones que iban directas a negocios protegidos por los Garrochos.'
     ],
-    goal: 'Fingir ante la Jueza Honrada que tu cargo público sirve para algo y evitar que descubran tus meteduras de pata.'
+    goal: 'Fingir ante el Juez o la Juez que tu cargo público sirve para algo y evitar que descubran tus meteduras de pata.'
   },
   {
     id: 'S20',
@@ -665,7 +665,7 @@ const SUSPECT_TEMPLATES = [
       'En la última reunión del pelotazo alguien amenazó con tirar de la manta si no recibía más comisión.',
       'Varios presentes cobraron sobres salidos de tus obras a cambio de mirar hacia otro lado.'
     ],
-    goal: 'Salvar tus contratos millonarios de obra pública e impedir que la Jueza conecte tus mordidas con el Político.'
+    goal: 'Salvar tus contratos millonarios de obra pública e impedir que el Juez o la Juez conecte tus mordidas con el Político.'
   },
   {
     id: 'S21',
@@ -687,7 +687,7 @@ const SUSPECT_TEMPLATES = [
       'Alguien aprovechó un relevo de la escolta oficial para acercarse al archivo donde estaban los papeles del Político.',
       'El Político llevaba días paranoico diciendo que había un traidor entre su entorno y los Garrochos.'
     ],
-    goal: 'Proteger tu libertad ante la Jueza Honrada y evitar pagar con cárcel los delitos del Político al que escoltas.'
+    goal: 'Proteger tu libertad ante el Juez o la Juez y evitar pagar con cárcel los delitos del Político al que escoltas.'
   }
 ];
 
@@ -779,7 +779,7 @@ const JOBS_POOL = [
     job: 'Le sale el duende y el compás cada vez que sube la tensión',
     traits: [
       'Arrancas a dar palmas flamencas cuando alguien revela algo jugoso.',
-      'Marcas un giro de muñecas o postura flamenca al escuchar «político» o «jueza».',
+      'Marcas un giro de muñecas o postura flamenca al escuchar «político» o «juez».',
       'Usas expresiones como «¡ole ahí!», «¡qué arte!» u «¡ozú qué ruina!» en cada frase.'
     ]
   },
@@ -820,7 +820,7 @@ const JOBS_POOL = [
     traits: [
       'Sueltas «¡Vamos equipo, mentalidad de tiburón!» en pleno interrogatorio.',
       'Estiras músculos o haces repeticiones de brazos mientras escuchas.',
-      'Llamas «bro», «campeón» o «máquina» incluso a La Jueza Honrada.'
+      'Llamas «bro», «campeón» o «máquina» incluso al Juez o la Juez.'
     ]
   },
   {
@@ -898,7 +898,7 @@ const JOBS_POOL = [
     title: 'MARCIAL Y CUADRICULADO',
     job: 'Manía de disciplina cuartelera, protocolos rígidos y saludo firme',
     traits: [
-      'Te pones firme con saludo marcial cada vez que te dirige la palabra la Jueza.',
+      'Te pones firme con saludo marcial cada vez que te dirige la palabral Juez o la Juez.',
       'Empiezas o cierras tus frases con «¡Señoría, sí, Señoría!» o «¡Cambio y corto!».',
       'Dices siempre las horas en formato táctico («a las cero dos quince horas»).'
     ]
@@ -1006,12 +1006,12 @@ function makeDynamicRelation(titleA, titleB) {
       forB: `A las ${hora} te cruzaste con ${titleA} cerca de ${lugar} y ambos sabéis que estuvisteis allí.`
     }),
     () => ({
-      forA: `Intercambiaste mensajes borrados ayer por la tarde con ${titleB} sobre la inminente llegada de la Jueza.`,
-      forB: `Intercambiaste mensajes borrados ayer por la tarde con ${titleA} sobre la inminente llegada de la Jueza.`
+      forA: `Intercambiaste mensajes borrados ayer por la tarde con ${titleB} sobre la inminente llegada del Juez o la Juez.`,
+      forB: `Intercambiaste mensajes borrados ayer por la tarde con ${titleA} sobre la inminente llegada del Juez o la Juez.`
     }),
     () => ({
-      forA: `Compartes un favor inconfesable del pasado con ${titleB} que ninguno quiere que oiga la Jueza.`,
-      forB: `Compartes un favor inconfesable del pasado con ${titleA} que ninguno quiere que oiga la Jueza.`
+      forA: `Compartes un favor inconfesable del pasado con ${titleB} que ninguno quiere que oigal Juez o la Juez.`,
+      forB: `Compartes un favor inconfesable del pasado con ${titleA} que ninguno quiere que oigal Juez o la Juez.`
     }),
     () => ({
       forA: `Hiciste un trato verbal de silencio mutuo con ${titleB} tras escuchar una confidencia sobre el Senador.`,
@@ -1178,7 +1178,7 @@ function synthesizeJudicialClues(culpritId, suspectsById, adj, scandal) {
     candidatePredicates.push({
       family: 'F3',
       matches,
-      text: `El informe pericial de la Jueza exonera a «${suspectsById[nn].title}» y confirma además que quien sustrajo ${scandal.artifact} no mantiene ningún vínculo directo con esa persona.`
+      text: `El informe pericial del Juez o la Juez exonera a «${suspectsById[nn].title}» y confirma además que quien sustrajo ${scandal.artifact} no mantiene ningún vínculo directo con esa persona.`
     });
   }
 
@@ -1288,7 +1288,7 @@ function pickAvoidingRecent(items, keyFn, usedSet) {
 function generateMatch(players, options = {}) {
   const nTotal = players.length;
   if (nTotal < 4) {
-    throw new Error('Se necesitan al menos 4 jugadores (1 Jueza Honrada y al menos 3 sospechosos).');
+    throw new Error('Se necesitan al menos 4 jugadores (1 Juez y al menos 3 sospechosos).');
   }
 
   // Historial de memoria anti-repetición de la sala
@@ -1470,7 +1470,7 @@ function generateMatch(players, options = {}) {
         title: `TIENES ${scandal.artifact.toUpperCase()} (AUTOR PRINCIPAL)`,
         summary: `Tú te apoderaste en secreto de ${scandal.artifact} que el Clan de los Garrochos ocultaba para el Político Poderoso.`,
         objectives: [
-          `Impedir que la Jueza Honrada descubra que tú tienes ${scandal.artifact}.`,
+          `Impedir que el Juez o la Juez descubra que tú tienes ${scandal.artifact}.`,
           'Desviar las sospechas hacia otros miembros del clan o hacia el entorno del Político.',
           'Lograr que tu Cómplice en la Sombra deduzca quién eres para que respalde tus coartadas.',
           'No confesar jamás tu rol secreto ni enseñar la pantalla de tu móvil.'
@@ -1494,8 +1494,8 @@ function generateMatch(players, options = {}) {
         summary: `Facilitaste desde dentro la sustracción de ${scandal.artifact}. IMPORTANTE: NO SABES QUIÉN TIENE LAS PRUEBAS.${accompliceHint}`,
         objectives: [
           `Observar los interrogatorios para deducir quién se llevó ${scandal.artifact}.`,
-          'Protegerle sutilmente y sembrar dudas sobre sospechosos inocentes ante la Jueza Honrada.',
-          'Evitar que la Jueza descubra tu participación como cómplice.',
+          'Protegerle sutilmente y sembrar dudas sobre sospechosos inocentes ante el Juez o la Juez.',
+          'Evitar que el Juez o la Juez descubra tu participación como cómplice.',
           'No revelar tu identidad secreta ni enseñar tu pantalla.'
         ],
         canLie: 'Puedes mentir, enredar versiones y sembrar confusión.'
@@ -1506,13 +1506,13 @@ function generateMatch(players, options = {}) {
         title: 'NO TIENES LAS PRUEBAS (PERO OCULTAS TRAPOS SUCIOS)',
         summary: `No te llevaste ${scandal.artifact}, pero estás salpicado por los negocios turbios entre el Político Corrupto y el Clan de los Garrochos.`,
         objectives: [
-          `Ayudar a que la Jueza Honrada atrape a quien tiene ${scandal.artifact} para no cargar tú con la culpa.`,
+          `Ayudar a que el Juez o la Juez atrape a quien tiene ${scandal.artifact} para no cargar tú con la culpa.`,
           'Proteger tus propios secretos personales del Sobre A.',
           'Destapar en los careos a quien mienta negando haber tenido trato contigo.',
           'No enseñar jamás tu móvil ni tus sobres digitales.'
         ],
         canLie:
-          'Puedes disimular tus propios trapos sucios, pero decir la verdad sobre tus relaciones ayudará a la Jueza a cazar al culpable.'
+          'Puedes disimular tus propios trapos sucios, pero decir la verdad sobre tus relaciones ayudará al Juez o la Juez a cazar al culpable.'
       };
     }
 
@@ -1595,7 +1595,7 @@ function generateMatch(players, options = {}) {
     steps: [
       `1. EL CLAN Y EL POLÍTICO: ${politicoPlayer ? politicoPlayer.name : 'Uno de los presentes'} interpreta a «EL POLÍTICO PODEROSO», un alto cargo corrupto al que el Clan de los Garrochos ayuda a ocultar sus trapos sucios (${scandal.artifact}).${entourageLine}`,
       `2. LA TRAICIÓN DE ANOCHE: Alguien de esta misma sala traicionó el pacto en secreto y se apoderó de ${scandal.artifact} (ayudado desde dentro por un Cómplice que no llegó a verle la cara).`,
-      `3. LA REDADA JUDICIAL: Justo ahora ha irrumpido ${juezaPlayer.name} como «LA JUEZA HONRADA»${fiscalPlayer ? ` (junto a ${fiscalPlayer.name} como «EL FISCAL ANTICORRUPCIÓN»)` : ''}, incorruptible, cerrando las puertas hasta descubrir quién tiene las pruebas.`,
+      `3. LA REDADA JUDICIAL: Justo ahora ha irrumpido ${juezaPlayer.name} como «EL JUEZ / LA JUEZ»${fiscalPlayer ? ` (junto a ${fiscalPlayer.name} como «EL FISCAL ANTICORRUPCIÓN»)` : ''}, incorruptible, cerrando las puertas hasta descubrir quién tiene las pruebas.`,
       `4. MANÍAS Y TORNEO: Por la presión del interrogatorio, a cada sospechoso le aflora hoy un Rasgo de Personalidad peculiar y gracioso (Sobre B) que debe mantener toda la partida. ¡Seguid las 5 Etapas en pantalla para sumar puntos y ganar el Torneo Familiar!`
     ]
   };
@@ -1752,8 +1752,8 @@ function computeRoundScores(match) {
       addPts(sol.accomplicePlayerId, 120, 'Escapaste sin ser identificado como Cómplice');
     }
   } else {
-    // El Autor Principal engañó a la Jueza
-    addPts(sol.culpritPlayerId, 450, '¡Golpe Maestro! Engañaste a La Jueza Honrada');
+    // El Autor Principal engañó al Juez o la Juez
+    addPts(sol.culpritPlayerId, 450, '¡Golpe Maestro! Engañaste al Juez o la Juez');
     scores[sol.culpritPlayerId].medals.push('🕶️ Cerebro Criminal');
     if (sol.accomplicePlayerId) {
       addPts(sol.accomplicePlayerId, 250, '¡Victoria Criminal! Protegiste con éxito al Autor');

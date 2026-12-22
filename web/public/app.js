@@ -880,7 +880,7 @@ function renderGuidedStagePanel(room) {
               ➡️ Pasar Todos a la ETAPA 2: Presentaciones y Personalidades
             </button>
           `
-            : `<p class="muted" style="margin:6px 0 0; font-size:0.83rem;">Cuando estéis listos, La Jueza Honrada iniciará la Etapa 2.</p>`
+            : `<p class="muted" style="margin:6px 0 0; font-size:0.83rem;">Cuando estéis listos, el Juez o la Juez iniciará la Etapa 2.</p>`
         }
       </div>
 
@@ -911,7 +911,7 @@ function renderGuidedStagePanel(room) {
         room.canControlJustice || room.isHost
           ? `
           <div class="card card-justice">
-            <h4>⚖️ Panel de Ritmo de La Jueza (Etapa 2)</h4>
+            <h4>⚖️ Panel de Ritmo del Juez o la Juez (Etapa 2)</h4>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-outline" type="button" style="flex:1;" onclick="startSharedTimer(25, 'Turno de presentación con Rasgo Peculiar (25 s)')">
                 ⏱️ Lanzar Turno de 25 s
@@ -1039,7 +1039,7 @@ function renderGuidedStagePanel(room) {
         room.canControlJustice
           ? `
           <div class="card card-justice">
-            <h4>⚖️ Control de La Jueza Honrada</h4>
+            <h4>⚖️ Control del Juez o la Juez</h4>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-outline" type="button" style="flex:1;" onclick="startSharedTimer(90, 'Ronda libre de preguntas (90 s)')">
                 ⏱️ Debate 90 s
@@ -1061,7 +1061,7 @@ function renderGuidedStagePanel(room) {
     const clue2 = room.clues.find((c) => c.id === 2);
     const clue3 = room.clues.find((c) => c.id === 3);
 
-    // Panel de Careo y Sentencia para La Jueza
+    // Panel de Careo y Sentencia paral Juez o la Juez
     let judgeStage4Html = '';
     if (room.canControlJustice) {
       const opts = suspectsOnly
@@ -1149,7 +1149,7 @@ function renderGuidedStagePanel(room) {
     if (myA && !myA.isInvestigator) {
       const roleKey = myA.envelopeC?.key;
       let betTitle = '🗳️ Apuesta Secreta del Jurado Familiar (+250 pts)';
-      let betDesc = `Antes de que hable la Jueza: ¿quién crees tú que tiene ${artifactLabel}? Si aciertas te llevas +250 pts y medalla de Sabueso:`;
+      let betDesc = `Antes de que hable el Juez o la Juez: ¿quién crees tú que tiene ${artifactLabel}? Si aciertas te llevas +250 pts y medalla de Sabueso:`;
       if (roleKey === 'ACCOMPLICE') {
         betTitle = '🤝 Misión Final de Cómplice (+300 pts)';
         betDesc = '¿Quién has deducido que es tu Jefe oculto (el Autor Principal)? Si lo identificas aquí ganas +300 pts:';
@@ -1263,7 +1263,7 @@ function renderGuidedStagePanel(room) {
     return `
       <div class="card ${v.hitCulprit ? 'card-justice' : 'card-crimson'}">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <h2 style="margin:0;">${v.hitCulprit ? '⚖️ ¡TRIUNFA LA JUEZA HONRADA!' : '🕶️ ¡GOLPE MAESTRO DEL TRAIDOR!'}</h2>
+          <h2 style="margin:0;">${v.hitCulprit ? '⚖️ ¡TRIUNFA LA JUSTICIA (EL / LA JUEZ)!' : '🕶️ ¡GOLPE MAESTRO DEL TRAIDOR!'}</h2>
           <span class="rubber-stamp-inline">${v.hitCulprit ? 'CASO RESUELTO' : 'FUGA IMPUNE'}</span>
         </div>
         <p style="font-size:0.94rem;">
@@ -1546,7 +1546,7 @@ function renderHome() {
           <div style="display:flex; align-items:center; gap:10px;">
             <div style="width:60px; height:50px; flex-shrink:0;">${getPortraitSvg('J1')}</div>
             <div>
-              <strong style="color:#93c5fd;">3. Irrumpe La Jueza Honrada</strong>
+              <strong style="color:#93c5fd;">3. Irrumpe El Juez o La Juez</strong>
               <div class="muted" style="font-size:0.82rem;">Incorruptible, cierra las puertas con llave e interroga a todos usando Pistas Judiciales y Careos de 45 s para cazar al culpable.</div>
             </div>
           </div>
@@ -1593,7 +1593,7 @@ function renderHome() {
         </label>
         <label class="checkbox-row">
           <input id="two-inv" type="checkbox" />
-          <span>Incluir también al <strong>Fiscal Anticorrupción</strong> junto a la Jueza Honrada (si sois 10 o más)</span>
+          <span>Incluir también al <strong>Fiscal Anticorrupción</strong> junto al Juez o la Juez (si sois 10 o más)</span>
         </label>
         <button class="btn btn-justice btn-block" type="submit">Crear Sala Nueva</button>
       </form>
@@ -1680,7 +1680,7 @@ function renderLobby(room) {
 
           <label class="checkbox-row" style="margin-top:14px;">
             <input type="checkbox" ${room.twoInvestigators ? 'checked' : ''} onchange="toggleTwoInvestigators(this.checked)" />
-            <span>Activar 2 investigadores: <strong>La Jueza Honrada + El Fiscal Anticorrupción</strong> (si sois ≥ 6)</span>
+            <span>Activar 2 investigadores: <strong>El / La Juez + El Fiscal Anticorrupción</strong> (si sois ≥ 6)</span>
           </label>
 
           <button class="btn btn-gold btn-block" type="button" style="margin-top:10px; padding:13px; font-size:1rem;" onclick="startOrReplay('start')">
@@ -1898,7 +1898,7 @@ function renderPlayingOrEnded(room) {
 
   return `
     <div class="golden-rule-strip">
-      🚫 REGLA DE ORO: PROHIBIDO ENSEÑAR TU PANTALLA A NADIE (NI SIQUIERA A LA JUEZA HONRADA)
+      🚫 REGLA DE ORO: PROHIBIDO ENSEÑAR TU PANTALLA A NADIE (NI SIQUIERA AL JUEZ O LA JUEZ)
     </div>
     ${state.errorMsg ? `<div class="error-toast">${esc(state.errorMsg)}</div>` : ''}
     ${stepperHtml}

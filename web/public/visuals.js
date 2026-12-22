@@ -1,5 +1,5 @@
 // Librería Visual Vectorial (100 % SVG offline, cero imágenes externas):
-// - Retratos Noir / Art Déco personalizados para los 20 personajes (Jueza, Fiscal y 18 sospechosos)
+// - Retratos Noir / Art Déco personalizados para los 20 personajes (Juez, Fiscal y 18 sospechosos)
 // - Iconos ilustrados para los 10 escándalos / pruebas sustraídas
 // - Sellos de lacre 3D y generador de Mapa de Conspiración con Hilos Rojos
 
@@ -14,22 +14,23 @@ function getPortraitSvg(codeOrTitle, accentOverride = null) {
   let bg2 = '#0d0f18';
   let art = '';
 
-  if (key === 'J1' || key.includes('JUEZA')) {
+  if (key === 'J1' || key.includes('JUEZ')) {
     accent = '#60a5fa';
     bg1 = '#152642';
     art = `
-      <!-- Balanza y Mazo de la Jueza Honrada -->
-      <circle cx="60" cy="40" r="15" fill="${accent}" opacity="0.9"/>
-      <path d="M43,34 C46,20 74,20 77,34 C74,28 46,28 43,34 Z" fill="#fff"/>
-      <circle cx="60" cy="22" r="5" fill="#fff"/>
+      <!-- Balanza, Toga y Mazo de El Juez / La Juez (neutro) -->
+      <circle cx="60" cy="40" r="14.5" fill="${accent}" opacity="0.92"/>
       <path d="M32,94 C34,68 86,68 88,94 Z" fill="#1e3a8a" stroke="${accent}" stroke-width="2"/>
-      <!-- Cuello toga blanca -->
-      <polygon points="52,69 60,84 68,69" fill="#fff"/>
-      <!-- Balanza dorada -->
-      <line x1="25" y1="52" x2="43" y2="52" stroke="#facc15" stroke-width="2"/>
-      <line x1="34" y1="45" x2="34" y2="64" stroke="#facc15" stroke-width="2"/>
-      <path d="M22,60 Q26,66 30,60 Z" fill="#facc15"/>
-      <path d="M38,60 Q42,66 46,60 Z" fill="#facc15"/>
+      <!-- Cuello toga judicial blanca -->
+      <polygon points="52,69 60,85 68,69" fill="#fff"/>
+      <!-- Balanza dorada a la izquierda -->
+      <line x1="23" y1="52" x2="41" y2="52" stroke="#facc15" stroke-width="2"/>
+      <line x1="32" y1="45" x2="32" y2="64" stroke="#facc15" stroke-width="2"/>
+      <path d="M20,60 Q24,66 28,60 Z" fill="#facc15"/>
+      <path d="M36,60 Q40,66 44,60 Z" fill="#facc15"/>
+      <!-- Mazo judicial a la derecha -->
+      <rect x="78" y="48" width="16" height="8" rx="2" transform="rotate(-25 86 52)" fill="#d97706" stroke="#fde68a" stroke-width="1.2"/>
+      <line x1="83" y1="54" x2="93" y2="67" stroke="#fde68a" stroke-width="2.2"/>
     `;
   } else if (key === 'J2' || key.includes('FISCAL')) {
     accent = '#38bdf8';
