@@ -1,5 +1,7 @@
 # 🎩⚖️ El Clan de los Garrochos · Los Trapos Sucios del Político
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jimbomilk/el-clan-de-los-garrochos)
+
 Juego web multijugador en tiempo real (presencial o por videollamada) de intriga, política corrupta, oficios locos y deducción guiada en **5 etapas gamificadas** (4 a 15 jugadores por sala, múltiples salas simultáneas, cero dependencias externas de `npm`).
 
 ---
