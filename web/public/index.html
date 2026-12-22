@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c0d12" />
+  <meta name="description" content="Juego multijugador online y presencial de intriga, corrupción política, oficios locos y deducción en 5 etapas. ¡Crea una sala gratis y juega desde el móvil!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎩 El Clan de los Garrochos · Los Trapos Sucios del Político" />
+  <meta property="og:description" content="¿Quién robó los trapos sucios que el Clan de los Garrochos escondía para el Político Corrupto? Entra desde tu móvil, abre tus sobres lacrados y engaña a La Jueza Honrada." />
+  <meta name="twitter:card" content="summary" />
+  <title>El Clan de los Garrochos · Los Trapos Sucios del Político</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Notificación flotante cuando la Jueza publica una nueva Pista Judicial -->
+  <div id="clue-toast" class="clue-toast hidden" onclick="this.classList.add('hidden'); state.activeTab='clues'; render();">
+    🔎 <strong>¡NUEVA EVIDENCIA JUDICIAL PUBLICADA!</strong> · Toca para verla
+  </div>
+
+  <!-- Escudo Anti-Miradas Global -->
+  <div id="privacy-shield" class="shield hidden" onclick="toggleShield(false)">
+    <div class="shield-card">
+      <div class="shield-icon">🛡️</div>
+      <h2>EXPEDIENTE CLASIFICADO</h2>
+      <div class="rubber-stamp-inline">ALTO SECRETO</div>
+      <p class="gold-text" style="margin-top:10px;">PROHIBIDO ENSEÑAR TU PANTALLA A NADIE</p>
+      <p class="muted">Ni siquiera la Jueza Honrada puede pedirte ver tu móvil.</p>
+      <button class="btn btn-gold" type="button" style="margin-top:8px;">Tocar para volver a mis sobres</button>
+    </div>
+  </div>
+
+  <!-- Modal Guía Pública para nuevos grupos desde Internet -->
+  <div id="howto-modal" class="shield hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 class="gold-text" style="margin:0;">📖 Cómo jugar (En Persona o por Videollamada)</h3>
+        <button class="btn btn-outline" type="button" style="padding:4px 10px; font-size:0.8rem;" onclick="document.getElementById('howto-modal').classList.add('hidden')">Cerrar</button>
+      </div>
+      <p style="font-size:0.9rem;"><strong>De 4 a 15 jugadores</strong> · Cada uno desde el navegador de su móvil (4G, 5G o Wi-Fi), sin instalar ni registrarse.</p>
+      <ul class="clean-list" style="margin-bottom:10px;">
+        <li><strong>🏠 En persona (salón, cena o fiesta):</strong> Uno crea la sala y el resto escanea el QR o abre el enlace de WhatsApp. Habláis cara a cara siguiendo las 5 etapas en pantalla.</li>
+        <li><strong>💻 A distancia (Discord, Zoom o videollamada de WhatsApp):</strong> Uno crea la sala, pulsa <em>«📲 Invitar por WhatsApp»</em> y jugáis hablando todos en la videollamada mientras cada uno usa sus sobres y vota en su móvil.</li>
+        <li><strong>🚫 Regla de Oro:</strong> Jamás enseñes tu pantalla. Puedes decir la verdad o mentir descaradamente, ¡pero siempre interpretando tu <em>Oficio Loco</em> del Sobre B!</li>
+        <li><strong>♾️ Infinitas partidas:</strong> Al terminar cada juicio, pulsad <em>«Siguiente Ronda»</em> para jugar un escándalo nuevo con roles, oficios y pistas diferentes acumulando puntos en el Ranking.</li>
+      </ul>
+      <button class="btn btn-gold btn-block" type="button" onclick="document.getElementById('howto-modal').classList.add('hidden')">¡Entendido, vamos a jugar!</button>
+    </div>
+  </div>
+
+  <!-- Modal para jugadores sin móvil ("Modo Pasar el Dispositivo") -->
+  <div id="local-pass-modal" class="shield hidden">
+    <div class="modal-card" id="local-pass-content"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <svg class="brand-logo" viewBox="0 0 385 76" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="381" height="72" rx="5" fill="#0c0d12" stroke="#d4af37" stroke-width="2"/>
+        <rect x="6" y="6" width="373" height="64" rx="3" fill="none" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="4,3"/>
+        <g transform="translate(16, 16)">
+          <path d="M4,26 C12,23 44,23 52,26 C56,28 53,31 28,31 C3,31 0,28 4,26 Z" fill="#d4af37"/>
+          <path d="M13,24 L17,8 C19,4 24,6 28,7.5 C32,6 37,4 39,8 L43,24 Z" fill="#d4af37"/>
+          <path d="M14,20.5 Q28,23.5 42,20.5 L41.2,17.5 Q28,20.5 14.8,17.5 Z" fill="#0c0d12"/>
+          <path d="M28,36 C23,33.5 17,34 14,38 C18,39 24,39 28,36.8 C32,39 38,39 42,38 C39,34 33,33.5 28,36 Z" fill="#d4af37"/>
+        </g>
+        <text x="218" y="24" fill="#d4af37" font-family="Georgia, serif" font-size="10.5" font-weight="bold" letter-spacing="3.5" text-anchor="middle">★ EL CLAN ★</text>
+        <text x="218" y="48" fill="#ffffff" font-family="Georgia, serif" font-size="19.5" font-weight="900" letter-spacing="1.2" text-anchor="middle">DE LOS GARROCHOS</text>
+        <text x="218" y="63" fill="#b8973d" font-family="Segoe UI, sans-serif" font-size="7.8" font-weight="bold" letter-spacing="2.2" text-anchor="middle">LOS TRAPOS SUCIOS DEL POLÍTICO</text>
+      </svg>
+    </div>
+    <div id="topbar-actions" class="topbar-actions hidden">
+      <span id="room-pill" class="room-pill">SALA ----</span>
+      <button class="btn btn-shield" type="button" onclick="toggleShield(true)" title="Ocultar pantalla">
+        🛡️ Escudo
+      </button>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <script src="/visuals.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: el-clan-de-los-garrochos
+    runtime: node
+    plan: free
+    buildCommand: echo "Zero external dependencies - ready to run"
+    startCommand: node web/server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"

@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>01 - El Clan de los Garrochos - Material del Organizador</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 210mm;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: #000;
+  background: #fff;
+  font-size: 9pt;
+  line-height: 1.28;
+}
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 9mm 12mm;
+  page-break-after: always;
+  break-after: page;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+.sheet-header {
+  font-size: 7.6pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #111;
+  border-bottom: 1.2px solid #000;
+  padding-bottom: 1.2mm;
+  margin-bottom: 2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+}
+.cut-note {
+  font-size: 7.2pt;
+  color: #222;
+  font-style: italic;
+  text-align: center;
+  border-top: 0.6px solid #bbb;
+  padding-top: 1mm;
+}
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+ul, ol {
+  padding-left: 3.8mm;
+}
+li {
+  margin-bottom: 0.6mm;
+}
+
+/* Guide styling */
+.guide-box {
+  border: 1.8px solid #000;
+  padding: 2.8mm 3.5mm;
+  margin-bottom: 2.4mm;
+}
+.golden-rule {
+  border: 2.5px double #000;
+  background: #f2f2f2;
+  padding: 2.5mm 3mm;
+  margin: 2mm 0;
+  text-align: center;
+}
+.golden-rule h3 {
+  font-size: 10pt;
+  text-transform: uppercase;
+  margin-bottom: 0.8mm;
+}
+table.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5mm 0;
+  font-size: 8.3pt;
+}
+table.clean-table th, table.clean-table td {
+  border: 1px solid #000;
+  padding: 1.3mm 2mm;
+  text-align: left;
+  vertical-align: top;
+}
+table.clean-table th {
+  background: #000;
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 7.6pt;
+}
+
+/* Envelope labels (60mm x 28.5mm, 3 columns x 8 rows = 24 per sheet) */
+.labels-grid-small {
+  display: grid;
+  grid-template-columns: repeat(3, 60mm);
+  justify-content: center;
+  gap: 2.4mm;
+  margin: auto 0;
+}
+.env-label {
+  width: 60mm;
+  height: 28.5mm;
+  border: 1.2px dashed #000;
+  padding: 1.7mm 2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.env-label .tag-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.1px solid #000;
+  padding-bottom: 0.6mm;
+}
+.env-label .tag-badge {
+  background: #000;
+  color: #fff;
+  padding: 0.4mm 1.4mm;
+  font-size: 6.4pt;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+.env-label .tag-main {
+  font-size: 7.9pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.12;
+}
+.env-label .tag-sub {
+  font-size: 6.2pt;
+  color: #111;
+  line-height: 1.12;
+}
+
+/* EXACT 75mm x 125mm CARD GRID */
+.grid-75x125 {
+  display: grid;
+  grid-template-columns: 75mm 75mm;
+  grid-template-rows: 125mm 125mm;
+  gap: 5.5mm 10mm;
+  justify-content: center;
+  align-content: center;
+  flex: 1;
+}
+.card-75x125 {
+  width: 75mm;
+  height: 125mm;
+  border: 1.4px dashed #000;
+  padding: 2.1mm;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+}
+.card-inner {
+  border: 1.8px solid #000;
+  width: 100%;
+  height: 100%;
+  padding: 2mm 2.3mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.c-head {
+  background: #000;
+  color: #fff;
+  margin: -2mm -2.3mm 1.4mm -2.3mm;
+  padding: 1.3mm 2mm 1.5mm 2mm;
+}
+.c-head-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.7px solid #666;
+  padding-bottom: 0.7mm;
+  margin-bottom: 0.8mm;
+}
+.c-head-code {
+  font-size: 6.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #fff;
+  padding: 0.2mm 1.2mm;
+}
+.c-head-title {
+  font-size: 8.8pt;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.c-id {
+  font-size: 7pt;
+  font-weight: 800;
+  border-bottom: 1px solid #000;
+  padding-bottom: 0.7mm;
+  margin-bottom: 1mm;
+}
+.c-sec-title {
+  font-size: 6.3pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #eaeaea;
+  border-left: 2.5px solid #000;
+  padding: 0.3mm 1.3mm;
+  margin: 0.9mm 0 0.6mm 0;
+}
+.c-text {
+  font-size: 7.1pt;
+  line-height: 1.22;
+}
+.c-list {
+  font-size: 7pt;
+  line-height: 1.2;
+  padding-left: 3.3mm;
+}
+.c-list li {
+  margin-bottom: 0.45mm;
+}
+.c-reveal {
+  border: 1px solid #000;
+  background: #f6f6f6;
+  padding: 0.9mm 1.4mm;
+  font-size: 6.8pt;
+  line-height: 1.18;
+  margin-top: 0.9mm;
+}
+.c-foot {
+  border-top: 1.2px solid #000;
+  padding-top: 0.8mm;
+  margin-top: 0.6mm;
+}
+.c-goal {
+  font-size: 6.7pt;
+  line-height: 1.16;
+  margin-bottom: 0.8mm;
+}
+.no-show-mini {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-size: 5.9pt;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 0.65mm 1mm;
+  text-transform: uppercase;
+}
+
+/* Card B inside 75x125mm */
+.b-job {
+  font-size: 7.8pt;
+  font-weight: 800;
+  border-bottom: 1.2px solid #000;
+  padding-bottom: 1.1mm;
+  margin-bottom: 1.8mm;
+}
+.b-list {
+  font-size: 7.8pt;
+  line-height: 1.28;
+  padding-left: 3.6mm;
+}
+.b-list li {
+  margin-bottom: 1.8mm;
+}
+
+/* Card C anti-transparency inside 75x125mm */
+.c-secret-flap {
+  margin: -2mm -2.3mm 1.6mm -2.3mm;
+  height: 39mm;
+  background: repeating-linear-gradient(
+    45deg,
+    #111,
+    #111 2.5px,
+    #2e2e2e 2.5px,
+    #2e2e2e 5px
+  );
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2mm;
+  border-bottom: 1.8px dashed #000;
+}
+.c-secret-flap-note {
+  background: #000;
+  border: 1px solid #fff;
+  padding: 0.8mm 2mm;
+  font-size: 6pt;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.c-role-banner {
+  border: 1.8px solid #000;
+  background: #ededed;
+  text-align: center;
+  font-size: 9pt;
+  font-weight: 900;
+  padding: 1.1mm;
+  margin-bottom: 1.3mm;
+}
+
+/* Clue strips (73mm x 78mm) */
+.clues-3rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  justify-content: flex-start;
+  flex: 1;
+}
+.clue-row-compact {
+  display: grid;
+  grid-template-columns: 36mm 73mm 73mm;
+  gap: 2mm;
+  height: 80mm;
+  justify-content: center;
+  border-bottom: 1.2px dashed #888;
+  padding-bottom: 1.8mm;
+}
+.clue-stub-compact {
+  border: 1.6px dashed #000;
+  background: #efefef;
+  padding: 2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.clue-card-73x78 {
+  width: 73mm;
+  height: 78mm;
+  border: 1.4px dashed #000;
+  padding: 1.8mm;
+  background: #fff;
+}
+.clue-card-73x78-inner {
+  border: 1.8px solid #000;
+  width: 100%;
+  height: 100%;
+  padding: 2mm 2.3mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.clue-head-black {
+  background: #000;
+  color: #fff;
+  margin: -2mm -2.3mm 1.5mm -2.3mm;
+  padding: 1.2mm 2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+</style>
+</head>
+<body>
+
+    <div class="sheet">
+      <div>
+        <div class="sheet-header">
+          <span>EL CLAN DE LOS GARROCHOS · CLUEDO EN VIVO</span>
+          <span>DOC. 1 · GUÍA DEL ORGANIZADOR (SIN SPOILERS)</span>
+        </div>
+        
+<svg viewBox="0 0 520 115" width="100%" height="24mm" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:0 auto 2mm auto;">
+  <!-- Outer Art Deco Noir Frame -->
+  <rect x="3" y="3" width="514" height="109" fill="#000" stroke="#000" stroke-width="2"/>
+  <rect x="8" y="8" width="504" height="99" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <rect x="12" y="12" width="496" height="91" fill="none" stroke="#fff" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <!-- Corner diamonds -->
+  <polygon points="18,22 24,16 30,22 24,28" fill="#fff"/>
+  <polygon points="490,22 496,16 502,22 496,28" fill="#fff"/>
+  <polygon points="18,93 24,87 30,93 24,99" fill="#fff"/>
+  <polygon points="490,93 496,87 502,93 496,99" fill="#fff"/>
+  <!-- Left Fedora Icon -->
+  <g transform="translate(38, 28)">
+    <path d="M8,34 C18,30 62,30 72,34 C78,36 74,41 40,41 C6,41 2,36 8,34 Z" fill="#fff"/>
+    <path d="M19,31 L25,11 C27,6 34,8 40,10 C46,8 53,6 55,11 L61,31 Z" fill="#fff"/>
+    <path d="M20,27 Q40,31 60,27 L59,23 Q40,27 21,23 Z" fill="#000"/>
+    <!-- Mustache silhouette below hat -->
+    <path d="M40,47 C34,44 26,45 22,50 C27,51 35,51 40,48 C45,51 53,51 58,50 C54,45 46,44 40,47 Z" fill="#fff"/>
+  </g>
+  <!-- Right Fedora Icon -->
+  <g transform="translate(402, 28)">
+    <path d="M8,34 C18,30 62,30 72,34 C78,36 74,41 40,41 C6,41 2,36 8,34 Z" fill="#fff"/>
+    <path d="M19,31 L25,11 C27,6 34,8 40,10 C46,8 53,6 55,11 L61,31 Z" fill="#fff"/>
+    <path d="M20,27 Q40,31 60,27 L59,23 Q40,27 21,23 Z" fill="#000"/>
+    <path d="M40,47 C34,44 26,45 22,50 C27,51 35,51 40,48 C45,51 53,51 58,50 C54,45 46,44 40,47 Z" fill="#fff"/>
+  </g>
+  <!-- Center Typography -->
+  <text x="260" y="34" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="bold" letter-spacing="5" text-anchor="middle">★ EL CLAN ★</text>
+  <line x1="145" y1="41" x2="375" y2="41" stroke="#fff" stroke-width="1"/>
+  <text x="260" y="73" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="900" letter-spacing="2.5" text-anchor="middle">DE LOS GARROCHOS</text>
+  <line x1="135" y1="82" x2="385" y2="82" stroke="#fff" stroke-width="1"/>
+  <text x="260" y="96" fill="#fff" font-family="'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="3.5" text-anchor="middle">EL ROBO DE LOS 50.000 € · MISTERIO EN VIVO</text>
+</svg>
+
+        <p style="margin-bottom:2mm; font-size:8.6pt;">
+          <strong>El golpe:</strong> Han robado <strong>50.000 €</strong> a <em>El Clan de los Garrochos</em>. Hay <strong>11 sospechosos</strong> (con identidades y oficios separados al azar) y <strong>2 detectives</strong> (Sherlock y Watson). Todas las tarjetas están calibradas a <strong>75 × 125 mm</strong>.
+        </p>
+
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">Sobre</th>
+              <th style="width:48%;">Contenido (Tarjetas 75 × 125 mm)</th>
+              <th style="width:35%;">Quién lo recibe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SOBRE A</strong> (13)</td>
+              <td>Personaje, historia, relaciones, secretos y objetivo (o reglas de detective).</td>
+              <td><strong>Todos los participantes</strong> (A1–A11 sospechosos + A12 Sherlock + A13 Watson).</td>
+            </tr>
+            <tr>
+              <td><strong>SOBRE B</strong> (11)</td>
+              <td>Oficio y comportamientos obligatorios toda la partida.</td>
+              <td><strong>Los 11 sospechosos</strong> (repartidos al azar; detectives NO reciben).</td>
+            </tr>
+            <tr>
+              <td><strong>SOBRE C</strong> (11)</td>
+              <td>Identidad secreta: 1 Ladrón, 1 Cómplice y 9 Inocentes.</td>
+              <td><strong>Los 11 sospechosos</strong> (C-1 se entrega con A1, C-2 con A2... hasta C-11 con A11).</td>
+            </tr>
+            <tr>
+              <td><strong>PISTAS 1 y 2</strong></td>
+              <td>Pareja de pistas seleccionada en secreto por el ayudante externo.</td>
+              <td><strong>Tú las escondes cerradas en la sala</strong> sin conocer su contenido.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="golden-rule">
+          <h3>[!] REGLA DE ORO: PROHIBIDO ENSEÑAR LAS TARJETAS</h3>
+          <p style="font-size:8.6pt;">
+            <strong>Nadie puede enseñar jamás su tarjeta A, B o C.</strong> Pueden decir la verdad, ocultar datos o mentir, pero nunca mostrar el papel. Los detectives tampoco pueden obligar a nadie a enseñarla.
+          </p>
+        </div>
+
+        <div class="guide-box" style="margin-bottom:0;">
+          <h3 style="font-size:9.3pt; text-transform:uppercase; margin-bottom:1.2mm; border-bottom:1.2px solid #000; padding-bottom:0.7mm;">
+            CÓMO PREPARAR LOS SOBRES SIN SABER QUIÉN ES EL LADRÓN
+          </h3>
+          <ol style="font-size:8.4pt; line-height:1.34;">
+            <li><strong>Sobres A (tú):</strong> Pega las etiquetas A1–A13 en 13 sobres y mete dentro cada tarjeta A1–A13 (más la hoja policial plegada en A12 y A13).</li>
+            <li><strong>Sobres B (tú):</strong> Recorta las 11 tarjetas B (oficios), mézclalas boca abajo y mete una en cada uno de los 11 Sobres B.</li>
+            <li><strong>Sobres C y Pistas (tu ayudante externo):</strong> Entrega el <em>Documento 2 (Kit del Ayudante)</em> sin mirar de la pág. 2 en adelante a alguien que <strong>no juegue</strong>, junto con 11 sobres etiquetados <strong>C-1 a C-11</strong>, los sobres <strong>Pista 1</strong> y <strong>Pista 2</strong> y 1 sobre de Descartes.</li>
+            <li><strong>Reparto:</strong> El ayudante barajará al azar las Tarjetas C en C-1..C-11, meterá las 2 pistas exactas del ladrón en Pista 1 y Pista 2, y te lo devolverá cerrado. <strong>Entrega a cada sospechoso su pareja (A1 con C-1, A2 con C-2... A11 con C-11) + un Sobre B al azar</strong>, y esconde las 2 Pistas en la sala.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="cut-note">El Clan de los Garrochos · Material oficial preparado a escala exacta 1:1 (tarjetas de 75 × 125 mm).</div>
+    </div>
+    
+        <div class="sheet">
+          <div>
+            <div class="sheet-header">
+              <span>✂ ETIQUETAS OFICIALES PARA SOBRES (1/2) · 60 × 28,5 mm</span>
+              <span>EL CLAN DE LOS GARROCHOS</span>
+            </div>
+            <div class="labels-grid-small">
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A1</span></div>
+              <div class="tag-main">EL SOCIO TRAICIONADO</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-1 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A2</span></div>
+              <div class="tag-main">LA EXNOVIA DEL JEFE</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-2 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A3</span></div>
+              <div class="tag-main">EL EMPRESARIO ARRUINADO</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-3 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A4</span></div>
+              <div class="tag-main">EL INFORMANTE</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-4 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A5</span></div>
+              <div class="tag-main">EL FAMILIAR DESCONOCIDO</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-5 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A6</span></div>
+              <div class="tag-main">EL ANTIGUO GUARDAESPALDAS</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-6 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A7</span></div>
+              <div class="tag-main">LA APUESTA PERDIDA</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-7 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A8</span></div>
+              <div class="tag-main">EL PERIODISTA</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-8 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A9</span></div>
+              <div class="tag-main">LA HEREDERA</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-9 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A10</span></div>
+              <div class="tag-main">EL CAMARERO DE CONFIANZA</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-10 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A11</span></div>
+              <div class="tag-main">EL DESCONOCIDO</div>
+              <div class="tag-sub">SOSPECHOSO · Dar con SOBRE C-11 + 1 SOBRE B</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A12</span></div>
+              <div class="tag-main">DETECTIVE SHERLOCK</div>
+              <div class="tag-sub">DETECTIVE · Solo Sobre A (sin B ni C)</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE A13</span></div>
+              <div class="tag-main">DETECTIVE WATSON</div>
+              <div class="tag-sub">DETECTIVE · Solo Sobre A (sin B ni C)</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (1/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (2/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (3/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (4/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (5/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (6/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (7/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (8/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (9/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (10/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE B (11/11)</span></div>
+              <div class="tag-main">OFICIO Y TRAIT AL AZAR</div>
+              <div class="tag-sub">Solo sospechosos · Mezclar y repartir</div>
+            </div>
+            </div>
+          </div>
+          <div class="cut-note">Recorta por la línea discontinua y pega cada etiqueta en el exterior de su sobre.</div>
+        </div>
+        
+        <div class="sheet">
+          <div>
+            <div class="sheet-header">
+              <span>✂ ETIQUETAS OFICIALES PARA SOBRES (2/2) · 60 × 28,5 mm</span>
+              <span>EL CLAN DE LOS GARROCHOS</span>
+            </div>
+            <div class="labels-grid-small">
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-1</span></div>
+              <div class="tag-main">PARA A1: EL SOCIO TRAICIONADO</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-2</span></div>
+              <div class="tag-main">PARA A2: LA EXNOVIA DEL JEFE</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-3</span></div>
+              <div class="tag-main">PARA A3: EL EMPRESARIO ARRUINADO</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-4</span></div>
+              <div class="tag-main">PARA A4: EL INFORMANTE</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-5</span></div>
+              <div class="tag-main">PARA A5: EL FAMILIAR DESCONOCIDO</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-6</span></div>
+              <div class="tag-main">PARA A6: EL ANTIGUO GUARDAESPALDAS</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-7</span></div>
+              <div class="tag-main">PARA A7: LA APUESTA PERDIDA</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-8</span></div>
+              <div class="tag-main">PARA A8: EL PERIODISTA</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-9</span></div>
+              <div class="tag-main">PARA A9: LA HEREDERA</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-10</span></div>
+              <div class="tag-main">PARA A10: EL CAMARERO DE CONFIANZA</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">SOBRE C-11</span></div>
+              <div class="tag-main">PARA A11: EL DESCONOCIDO</div>
+              <div class="tag-sub">Identidad secreta · Cerrado por Ayudante</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">PISTA 1</span></div>
+              <div class="tag-main">SOBRE PISTA POLICIAL 1</div>
+              <div class="tag-sub">Cerrado por Ayudante · Esconder en sala</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">PISTA 2</span></div>
+              <div class="tag-main">SOBRE PISTA POLICIAL 2</div>
+              <div class="tag-sub">Cerrado por Ayudante · Esconder en sala</div>
+            </div>
+            
+            <div class="env-label">
+              <div class="tag-brand">
+<svg viewBox="0 0 185 22" width="28mm" height="3.4mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <path d="M1,14.5 C4.5,13 18,13 21.5,14.5 C23,15.5 21.5,17 11.2,17 C1,17 -0.5,15.5 1,14.5 Z" fill="#000"/>
+  <path d="M4.5,13.2 L6.5,5.5 C7.5,3.8 9.5,4.5 11.2,5.5 C13,4.5 15,3.8 16,5.5 L18,13.2 Z" fill="#000"/>
+  <path d="M5,11.8 Q11.2,13.2 17.5,11.8 L17,10.3 Q11.2,11.7 5.4,10.3 Z" fill="#fff"/>
+  <text x="26" y="9.5" fill="#000" font-family="Georgia, serif" font-size="6.8" font-weight="bold" letter-spacing="1.1">EL CLAN DE</text>
+  <text x="26" y="18.8" fill="#000" font-family="Georgia, serif" font-size="9.2" font-weight="900" letter-spacing="0.7">LOS GARROCHOS</text>
+</svg>
+<span class="tag-badge">DESCARTES</span></div>
+              <div class="tag-main">SOBRANTES DEL AYUDANTE</div>
+              <div class="tag-sub">NO ABRIR hasta terminar la partida</div>
+            </div>
+            </div>
+          </div>
+          <div class="cut-note">Recorta por la línea discontinua y pega cada etiqueta en el exterior de su sobre.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS A · PERSONAJES (A1, A2, A3, A4)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A1</span>
+            </div>
+            <div class="c-head-title">EL SOCIO TRAICIONADO</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Antiguo socio de los Garrochos.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Durante cinco años trabajaste codo con codo con la organización. Sin embargo, hace seis meses te expulsaron sin darte explicaciones.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>El empresario arruinado te debe 8.000 €.</li><li>El familiar desconocido es tu primo.</li><li>El antiguo guardaespaldas conoce tu pasado.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Sabes dónde se guardaba el dinero.</li><li>Recibiste una llamada anónima la noche anterior al robo.</li><li>Nunca has contado por qué te expulsaron realmente.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Sabes que alguien de la organización llevaba meses preparando algo contra los Garrochos.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Recuperar tu prestigio y evitar que descubran tus verdaderos motivos.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A2</span>
+            </div>
+            <div class="c-head-title">LA EXNOVIA DEL JEFE</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Antigua pareja sentimental de un dirigente.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Tu relación terminó fatal. Conoces demasiadas cosas de los Garrochos y no tienes ningún problema en utilizarlas si es necesario.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Eres íntima amiga de la heredera.</li><li>Conoces al periodista.</li><li>Has tenido enfrentamientos con el socio traicionado.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Conservas una fotografía comprometida del jefe.</li><li>Sabes que alguien de la organización tiene una doble vida.</li><li>Estuviste cerca del edificio la noche del robo.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Alguien te preguntó recientemente por la ubicación del dinero.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Conseguir que descubran los secretos de los Garrochos sin revelar los tuyos.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A3</span>
+            </div>
+            <div class="c-head-title">EL EMPRESARIO ARRUINADO</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Empresario al borde de la bancarrota.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Tus negocios están atravesando una situación desastrosa. Debes dinero y necesitas conseguir una gran cantidad urgentemente.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Debes 8.000 € al socio traicionado.</li><li>La apuesta perdida te debe dinero.</li><li>Conoces al desconocido.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Has intentado conseguir dinero de los Garrochos.</li><li>Alguien te ofreció solucionar tus problemas económicos.</li><li>Has mentido sobre tu situación financiera.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Sabes que alguien estaba dispuesto a pagar mucho dinero por información interna.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Evitar que descubran tus problemas económicos.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A4</span>
+            </div>
+            <div class="c-head-title">EL INFORMANTE</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Informante infiltrado.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Llevas meses investigando a los Garrochos. Nadie sabe realmente para quién trabajas.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Tienes contacto con el periodista.</li><li>Conoces al detective Sherlock de antes.</li><li>Has investigado al antiguo guardaespaldas.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Tienes información sobre movimientos económicos de la organización.</li><li>Has seguido a varios sospechosos.</li><li>Tu verdadera identidad podría comprometer tu investigación.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Alguien estuvo investigando los movimientos del dinero las semanas previas al robo.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Conseguir información sin revelar quién te ha contratado.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar por la línea discontinua (75 × 125 mm) y meter en su Sobre A correspondiente.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS A · PERSONAJES (A5, A6, A7, A8)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A5</span>
+            </div>
+            <div class="c-head-title">EL FAMILIAR DESCONOCIDO</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Supuesto familiar de los Garrochos.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Has aparecido recientemente asegurando que tienes vínculos familiares con uno de los dirigentes.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Eres primo del socio traicionado.</li><li>Conoces al empresario arruinado.</li><li>Has hablado con el desconocido.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Tienes una carta que pone en duda tu parentesco.</li><li>Quieres conseguir una parte de los beneficios.</li><li>Has utilizado información familiar para acercarte a los Garrochos.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Sabes que alguien intentaba conseguir documentos privados de la organización.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Conseguir que te reconozcan como parte de la familia.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A6</span>
+            </div>
+            <div class="c-head-title">EL ANTIGUO GUARDAESPALDAS</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Antiguo guardaespaldas de los dirigentes.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Trabajaste protegiendo a los Garrochos. Te despidieron después de un incidente que nadie quiere recordar.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Conoces al camarero de confianza.</li><li>Has trabajado con el socio traicionado.</li><li>El informante ha investigado tu pasado.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Conservas una copia de una antigua llave.</li><li>Conoces los accesos del edificio.</li><li>Sabes que alguien estuvo merodeando por la zona del almacén.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> No todas las personas con acceso al edificio eran trabajadores de los Garrochos.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Evitar que descubran por qué te despidieron.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A7</span>
+            </div>
+            <div class="c-head-title">LA APUESTA PERDIDA</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Jugador compulsivo.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Has perdido muchísimo dinero apostando y necesitas recuperarlo urgentemente.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>El empresario arruinado te debe dinero.</li><li>Conoces al desconocido.</li><li>Has tenido contacto con la heredera.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Has recibido amenazas por tus deudas.</li><li>Estuviste cerca del edificio la noche del robo.</li><li>Viste a dos personas discutiendo.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Escuchaste a alguien decir: «Después de esta noche, todo cambiará».</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Conseguir dinero y evitar que los demás descubran tus deudas.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A8</span>
+            </div>
+            <div class="c-head-title">EL PERIODISTA</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Periodista de investigación.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Estás preparando un reportaje sobre los Garrochos y has conseguido infiltrarte entre sus conocidos.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Trabajas con información del informante.</li><li>Conoces a la exnovia.</li><li>Has entrevistado al camarero.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Tienes una grabación comprometida.</li><li>Has inventado una identidad para conseguir información.</li><li>Sabes que alguien está filtrando documentos.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Una persona de la organización ha estado desviando dinero desde hace meses.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Conseguir la exclusiva de tu vida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar por la línea discontinua (75 × 125 mm) y meter en su Sobre A correspondiente.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS A · PERSONAJES (A9, A10, A11, A12)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A9</span>
+            </div>
+            <div class="c-head-title">LA HEREDERA</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Heredera de familia vinculada a los Garrochos.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Consideras que te corresponde una parte de los beneficios de la organización y no vas a renunciar a ella.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Eres amiga de la exnovia.</li><li>Conoces a la apuesta perdida.</li><li>Has tenido conversaciones con el periodista.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Tienes un documento que demuestra que alguien ha desviado dinero.</li><li>Has discutido con el jefe por cuestiones económicas.</li><li>Sabes que alguien quiere quedarse con tu herencia.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> El dinero desaparecido podría no ser la única cantidad que falta.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Proteger tu herencia y descubrir quién está robando a la organización.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A10</span>
+            </div>
+            <div class="c-head-title">EL CAMARERO DE CONFIANZA</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Camarero habitual de los Garrochos.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Trabajas en un local frecuentado por los dirigentes. Escuchas conversaciones que nadie debería escuchar.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Conoces al antiguo guardaespaldas.</li><li>Has hablado con el periodista.</li><li>Has atendido al socio traicionado en numerosas ocasiones.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Alguien te pagó para que esa noche no hicieras preguntas.</li><li>Escuchaste una discusión sobre una cantidad de dinero.</li><li>No has contado todo lo que viste.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Una persona que normalmente no frecuentaba el almacén estuvo allí hace poco.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Proteger tu trabajo y evitar que descubran quién te pagó.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A11</span>
+            </div>
+            <div class="c-head-title">EL DESCONOCIDO</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Persona misteriosa.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Has aparecido recientemente en el círculo de los Garrochos. Dices venir de parte de un conocido del jefe.</p>
+        <div class="c-sec-title">Relaciones</div>
+        <ul class="c-list"><li>Has tenido contacto con el empresario arruinado.</li><li>Conoces al familiar desconocido.</li><li>Has hablado con la apuesta perdida.</li></ul>
+        <div class="c-sec-title">Secretos</div>
+        <ul class="c-list"><li>Tienes un sobre que alguien te pidió entregar.</li><li>No conoces la identidad de la persona que te lo encargó.</li><li>Has utilizado información falsa para entrar en el círculo.</li></ul>
+        <div class="c-reveal"><strong>PUEDES REVELAR:</strong> Alguien te dijo que el dinero desaparecería antes de que terminara el mes.</div>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Descubrir quién te está utilizando sin revelar tus propias mentiras.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A12</span>
+            </div>
+            <div class="c-head-title">DETECTIVE SHERLOCK</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Detective principal contratado por los Garrochos.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Has sido contratado para descubrir quién robó los 50.000 €. No recibes Sobre B (oficio) ni Sobre C.</p>
+        <div class="c-sec-title">Reglas de Investigación</div>
+        <ul class="c-list"><li>Puedes interrogar a cualquier sospechoso.</li><li>Puedes pedir que dos personas contrasten sus versiones.</li><li>Puedes solicitar información sobre sus relaciones.</li><li>No puedes abrir los sobres privados.</li><li>No puedes obligar a nadie a enseñar ninguna tarjeta (A, B o C).</li></ul>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Descubrir al ladrón y presentar una reconstrucción del robo.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar por la línea discontinua (75 × 125 mm) y meter en su Sobre A correspondiente.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS A · PERSONAJES (A13)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">SOBRE A13</span>
+            </div>
+            <div class="c-head-title">DETECTIVE WATSON</div>
+          </div>
+          
+        <div class="c-id">IDENTIDAD: Segundo detective contratado por los Garrochos.</div>
+        <div class="c-sec-title">Historia</div>
+        <p class="c-text">Trabajas junto a Sherlock, pero tienes tu propia manera de investigar. No recibes Sobre B ni Sobre C.</p>
+        <div class="c-sec-title">Reglas de Investigación</div>
+        <ul class="c-list"><li>Puedes interrogar individualmente.</li><li>Puedes investigar contradicciones entre versiones.</li><li>Puedes negociar información.</li><li>Puedes formular una acusación provisional.</li><li>No puedes abrir sobres privados ni obligar a enseñar tarjetas.</li></ul>
+        
+        </div>
+        <div class="c-foot">
+          <div class="c-goal"><strong>OBJETIVO:</strong> Descubrir al ladrón y averiguar si ha tenido ayuda (cómplice).</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar por la línea discontinua (75 × 125 mm) y meter en su Sobre A correspondiente.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS B · OFICIOS Y TRAITS (B1, B2, B3, B4)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B1</span>
+            </div>
+            <div class="c-head-title">EL CANTANTE DE ÓPERA</div>
+          </div>
+          <div class="b-job">Oficio: Cantante profesional.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Tienes que cantar absolutamente todas tus frases.</li><li>Si alguien te interrumpe, tienes que cantar más fuerte.</li><li>Cuando te enfadas, improvisas una ópera dramática.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B2</span>
+            </div>
+            <div class="c-head-title">EL PERRO HUMANO</div>
+          </div>
+          <div class="b-job">Oficio: Entrenador canino.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Tienes que ladrar al terminar cada frase.</li><li>Si alguien dice «perro», tienes que ponerte a cuatro patas.</li><li>Si alguien te acusa, responde con tres ladridos.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B3</span>
+            </div>
+            <div class="c-head-title">EL LIMPIADOR OBSESIVO</div>
+          </div>
+          <div class="b-job">Oficio: Especialista en limpieza industrial.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Tienes que limpiar superficies imaginarias constantemente.</li><li>No soportas ver objetos desordenados.</li><li>Si alguien menciona suciedad, tienes que interrumpir para corregirlo.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B4</span>
+            </div>
+            <div class="c-head-title">EL GANGOSO</div>
+          </div>
+          <div class="b-job">Oficio: Locutor de radio.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Tienes que hablar siempre con voz gangosa.</li><li>Tienes que tocarte la nariz antes de responder.</li><li>Cuando te pones nervioso, tienes que repetir la última palabra.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar (75 × 125 mm), mezclar boca abajo y meter 1 al azar en cada Sobre B.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS B · OFICIOS Y TRAITS (B5, B6, B7, B8)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B5</span>
+            </div>
+            <div class="c-head-title">EL VETERINARIO</div>
+          </div>
+          <div class="b-job">Oficio: Veterinario de animales exóticos.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Cada vez que escuches el nombre de un animal, tienes que dar un salto.</li><li>Tienes que introducir animales en tus conversaciones.</li><li>Si alguien dice «gato», tienes que maullar.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B6</span>
+            </div>
+            <div class="c-head-title">EL ARGENTINO INTERNACIONAL</div>
+          </div>
+          <div class="b-job">Oficio: Agente de viajes internacionales.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Hablas mezclando español argentino, inglés y algunas palabras en chino.</li><li>Utilizas «che» constantemente.</li><li>Tienes que presumir de haber viajado por todo el mundo.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B7</span>
+            </div>
+            <div class="c-head-title">EL VIDENTE</div>
+          </div>
+          <div class="b-job">Oficio: Vidente y tarotista.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>De repente tienes visiones.</li><li>Hablas con personas imaginarias.</li><li>Cuando alguien te pregunta algo, puedes responder que necesitas consultar a tus espíritus.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B8</span>
+            </div>
+            <div class="c-head-title">EL ARISTÓCRATA INGLÉS</div>
+          </div>
+          <div class="b-job">Oficio: Coleccionista de arte.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Hablas principalmente en inglés.</li><li>Te comportas como si todos fueran inferiores a ti.</li><li>Te escandalizas ante cualquier comportamiento vulgar.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar (75 × 125 mm), mezclar boca abajo y meter 1 al azar en cada Sobre B.</div>
+        </div>
+        
+        <div class="sheet">
+          <div class="sheet-header">
+            <span>✂ TARJETAS B · OFICIOS Y TRAITS (B9, B10, B11)</span>
+            <span>EL CLAN DE LOS GARROCHOS · 75 × 125 mm</span>
+          </div>
+          <div class="grid-75x125">
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B9</span>
+            </div>
+            <div class="c-head-title">EL FLAMENCO</div>
+          </div>
+          <div class="b-job">Oficio: Bailarín profesional.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Das palmas cuando alguien dice algo interesante.</li><li>Tienes que bailar al escuchar la palabra «dinero».</li><li>Utilizas expresiones flamencas constantemente.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B10</span>
+            </div>
+            <div class="c-head-title">EL FILÓSOFO</div>
+          </div>
+          <div class="b-job">Oficio: Profesor de filosofía.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Nunca respondes directamente.</li><li>Empiezas tus reflexiones con «La verdadera pregunta es…».</li><li>Transformas cualquier pregunta sencilla en un debate existencial.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-75x125">
+      <div class="card-inner">
+        <div>
+          <div class="c-head">
+            <div class="c-head-brand">
+              
+<svg viewBox="0 0 220 26" width="35mm" height="4.2mm" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+  <!-- Mini Fedora -->
+  <path d="M2,17 C6,15 22,15 26,17 C28,18 26,20 14,20 C2,20 0,18 2,17 Z" fill="#fff"/>
+  <path d="M6,15.5 L8.5,6.5 C9.5,4.5 12,5.5 14,6.5 C16,5.5 18.5,4.5 19.5,6.5 L22,15.5 Z" fill="#fff"/>
+  <path d="M6.5,13.8 Q14,15.5 21.5,13.8 L21,12 Q14,13.7 7,12 Z" fill="#000"/>
+  <!-- Brand text -->
+  <text x="32" y="11" fill="#fff" font-family="Georgia, serif" font-size="7.5" font-weight="bold" letter-spacing="1.4">EL CLAN</text>
+  <text x="32" y="21.5" fill="#fff" font-family="Georgia, serif" font-size="10.2" font-weight="900" letter-spacing="0.8">DE LOS GARROCHOS</text>
+</svg>
+
+              <span class="c-head-code">OFICIO B11</span>
+            </div>
+            <div class="c-head-title">EL TARTAMUDO DRAMÁTICO</div>
+          </div>
+          <div class="b-job">Oficio: Actor de teatro.</div>
+          <div class="c-sec-title" style="margin-bottom:1.4mm;">Trait obligatorio toda la partida</div>
+          <ul class="b-list"><li>Repites la primera sílaba de tus frases.</li><li>Exageras cualquier emoción.</li><li>Cuando alguien te acusa, tienes que fingir un desmayo dramático.</li></ul>
+        </div>
+        <div class="c-foot">
+          <div class="c-goal" style="font-style:italic;">No se puede intercambiar. Mantén este comportamiento toda la partida.</div>
+          <div class="no-show-mini">[!] PROHIBIDO ENSEÑAR ESTA TARJETA</div>
+        </div>
+      </div>
+    </div>
+    </div>
+          <div class="cut-note">Recortar (75 × 125 mm), mezclar boca abajo y meter 1 al azar en cada Sobre B.</div>
+        </div>
+        
+        <div class="sheet">
+          <div>
+            <div class="sheet-header">
+              <span>EXPEDIENTE DE INVESTIGACIÓN · DETECTIVE SHERLOCK (A12)</span>
+              <span>DOBLAR EN 4 PARA METER EN EL SOBRE DEL DETECTIVE</span>
+            </div>
+            
+<svg viewBox="0 0 520 115" width="100%" height="24mm" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:0 auto 2mm auto;">
+  <!-- Outer Art Deco Noir Frame -->
+  <rect x="3" y="3" width="514" height="109" fill="#000" stroke="#000" stroke-width="2"/>
+  <rect x="8" y="8" width="504" height="99" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <rect x="12" y="12" width="496" height="91" fill="none" stroke="#fff" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <!-- Corner diamonds -->
+  <polygon points="18,22 24,16 30,22 24,28" fill="#fff"/>
+  <polygon points="490,22 496,16 502,22 496,28" fill="#fff"/>
+  <polygon points="18,93 24,87 30,93 24,99" fill="#fff"/>
+  <polygon points="490,93 496,87 502,93 496,99" fill="#fff"/>
+  <!-- Left Fedora Icon -->
+  <g transform="translate(38, 28)">
+    <path d="M8,34 C18,30 62,30 72,34 C78,36 74,41 40,41 C6,41 2,36 8,34 Z" fill="#fff"/>
+    <path d="M19,31 L25,11 C27,6 34,8 40,10 C46,8 53,6 55,11 L61,31 Z" fill="#fff"/>
+    <path d="M20,27 Q40,31 60,27 L59,23 Q40,27 21,23 Z" fill="#000"/>
+    <!-- Mustache silhouette below hat -->
+    <path d="M40,47 C34,44 26,45 22,50 C27,51 35,51 40,48 C45,51 53,51 58,50 C54,45 46,44 40,47 Z" fill="#fff"/>
+  </g>
+  <!-- Right Fedora Icon -->
+  <g transform="translate(402, 28)">
+    <path d="M8,34 C18,30 62,30 72,34 C78,36 74,41 40,41 C6,41 2,36 8,34 Z" fill="#fff"/>
+    <path d="M19,31 L25,11 C27,6 34,8 40,10 C46,8 53,6 55,11 L61,31 Z" fill="#fff"/>
+    <path d="M20,27 Q40,31 60,27 L59,23 Q40,27 21,23 Z" fill="#000"/>
+    <path d="M40,47 C34,44 26,45 22,50 C27,51 35,51 40,48 C45,51 53,51 58,50 C54,45 46,44 40,47 Z" fill="#fff"/>
+  </g>
+  <!-- Center Typography -->
+  <text x="260" y="34" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="bold" letter-spacing="5" text-anchor="middle">★ EL CLAN ★</text>
+  <line x1="145" y1="41" x2="375" y2="41" stroke="#fff" stroke-width="1"/>
+  <text x="260" y="73" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="900" letter-spacing="2.5" text-anchor="middle">DE LOS GARROCHOS</text>
+  <line x1="135" y1="82" x2="385" y2="82" stroke="#fff" stroke-width="1"/>
+  <text x="260" y="96" fill="#fff" font-family="'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="3.5" text-anchor="middle">EL ROBO DE LOS 50.000 € · MISTERIO EN VIVO</text>
+</svg>
+
+            <div style="background:#000; color:#fff; padding:1.5mm 3mm; font-weight:900; font-size:10pt; margin-bottom:1.8mm;">
+              FICHA POLICIAL DE INTERROGATORIOS — DETECTIVE SHERLOCK (A12)
+            </div>
+            <table class="clean-table" style="font-size:8pt;">
+              <thead>
+                <tr>
+                  <th style="width:28%;">Sospechoso</th>
+                  <th style="width:18%;">Jugador / Oficio</th>
+                  <th style="width:38%;">Relaciones declaradas y contradicciones</th>
+                  <th style="width:8%;">P.1</th>
+                  <th style="width:8%;">P.2</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td style="font-weight:800;">A1 · EL SOCIO TRAICIONADO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A2 · LA EXNOVIA DEL JEFE</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A3 · EL EMPRESARIO ARRUINADO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A4 · EL INFORMANTE</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A5 · EL FAMILIAR DESCONOCIDO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A6 · EL ANTIGUO GUARDAESPALDAS</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A7 · LA APUESTA PERDIDA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A8 · EL PERIODISTA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A9 · LA HEREDERA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A10 · EL CAMARERO DE CONFIANZA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A11 · EL DESCONOCIDO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            </tbody>
+            </table>
+            <div class="guide-box" style="margin-top:2mm; padding:2.2mm 3mm;">
+              <strong style="font-size:8pt;">PISTA 1:</strong> ____________________________________________________________________________________<br><br>
+              <strong style="font-size:8pt;">PISTA 2:</strong> ____________________________________________________________________________________
+            </div>
+            <div class="guide-box" style="margin-bottom:0; padding:2.2mm 3mm;">
+              <strong style="font-size:8.3pt;">ACUSACIÓN FINAL — LADRÓN:</strong> ___________________________ &nbsp; <strong>CÓMPLICE:</strong> ___________________________
+            </div>
+          </div>
+          <div class="cut-note">El Clan de los Garrochos · Dobla esta hoja tres veces (74 × 105 mm) para guardarla dentro del sobre del detective.</div>
+        </div>
+        
+        <div class="sheet">
+          <div>
+            <div class="sheet-header">
+              <span>EXPEDIENTE DE INVESTIGACIÓN · DETECTIVE WATSON (A13)</span>
+              <span>DOBLAR EN 4 PARA METER EN EL SOBRE DEL DETECTIVE</span>
+            </div>
+            
+<svg viewBox="0 0 520 115" width="100%" height="24mm" xmlns="http://www.w3.org/2000/svg" style="display:block; margin:0 auto 2mm auto;">
+  <!-- Outer Art Deco Noir Frame -->
+  <rect x="3" y="3" width="514" height="109" fill="#000" stroke="#000" stroke-width="2"/>
+  <rect x="8" y="8" width="504" height="99" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <rect x="12" y="12" width="496" height="91" fill="none" stroke="#fff" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <!-- Corner diamonds -->
+  <polygon points="18,22 24,16 30,22 24,28" fill="#fff"/>
+  <polygon points="490,22 496,16 502,22 496,28" fill="#fff"/>
+  <polygon points="18,93 24,87 30,93 24,99" fill="#fff"/>
+  <polygon points="490,93 496,87 502,93 496,99" fill="#fff"/>
+  <!-- Left Fedora Icon -->
+  <g transform="translate(38, 28)">
+    <path d="M8,34 C18,30 62,30 72,34 C78,36 74,41 40,41 C6,41 2,36 8,34 Z" fill="#fff"/>
+    <path d="M19,31 L25,11 C27,6 34,8 40,10 C46,8 53,6 55,11 L61,31 Z" fill="#fff"/>
+    <path d="M20,27 Q40,31 60,27 L59,23 Q40,27 21,23 Z" fill="#000"/>
+    <!-- Mustache silhouette below hat -->
+    <path d="M40,47 C34,44 26,45 22,50 C27,51 35,51 40,48 C45,51 53,51 58,50 C54,45 46,44 40,47 Z" fill="#fff"/>
+  </g>
+  <!-- Right Fedora Icon -->
+  <g transform="translate(402, 28)">
+    <path d="M8,34 C18,30 62,30 72,34 C78,36 74,41 40,41 C6,41 2,36 8,34 Z" fill="#fff"/>
+    <path d="M19,31 L25,11 C27,6 34,8 40,10 C46,8 53,6 55,11 L61,31 Z" fill="#fff"/>
+    <path d="M20,27 Q40,31 60,27 L59,23 Q40,27 21,23 Z" fill="#000"/>
+    <path d="M40,47 C34,44 26,45 22,50 C27,51 35,51 40,48 C45,51 53,51 58,50 C54,45 46,44 40,47 Z" fill="#fff"/>
+  </g>
+  <!-- Center Typography -->
+  <text x="260" y="34" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="bold" letter-spacing="5" text-anchor="middle">★ EL CLAN ★</text>
+  <line x1="145" y1="41" x2="375" y2="41" stroke="#fff" stroke-width="1"/>
+  <text x="260" y="73" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="900" letter-spacing="2.5" text-anchor="middle">DE LOS GARROCHOS</text>
+  <line x1="135" y1="82" x2="385" y2="82" stroke="#fff" stroke-width="1"/>
+  <text x="260" y="96" fill="#fff" font-family="'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="bold" letter-spacing="3.5" text-anchor="middle">EL ROBO DE LOS 50.000 € · MISTERIO EN VIVO</text>
+</svg>
+
+            <div style="background:#000; color:#fff; padding:1.5mm 3mm; font-weight:900; font-size:10pt; margin-bottom:1.8mm;">
+              FICHA POLICIAL DE INTERROGATORIOS — DETECTIVE WATSON (A13)
+            </div>
+            <table class="clean-table" style="font-size:8pt;">
+              <thead>
+                <tr>
+                  <th style="width:28%;">Sospechoso</th>
+                  <th style="width:18%;">Jugador / Oficio</th>
+                  <th style="width:38%;">Relaciones declaradas y contradicciones</th>
+                  <th style="width:8%;">P.1</th>
+                  <th style="width:8%;">P.2</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr>
+              <td style="font-weight:800;">A1 · EL SOCIO TRAICIONADO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A2 · LA EXNOVIA DEL JEFE</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A3 · EL EMPRESARIO ARRUINADO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A4 · EL INFORMANTE</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A5 · EL FAMILIAR DESCONOCIDO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A6 · EL ANTIGUO GUARDAESPALDAS</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A7 · LA APUESTA PERDIDA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A8 · EL PERIODISTA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A9 · LA HEREDERA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A10 · EL CAMARERO DE CONFIANZA</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            
+            <tr>
+              <td style="font-weight:800;">A11 · EL DESCONOCIDO</td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">☐</td>
+              <td style="text-align:center;">☐</td>
+            </tr>
+            </tbody>
+            </table>
+            <div class="guide-box" style="margin-top:2mm; padding:2.2mm 3mm;">
+              <strong style="font-size:8pt;">PISTA 1:</strong> ____________________________________________________________________________________<br><br>
+              <strong style="font-size:8pt;">PISTA 2:</strong> ____________________________________________________________________________________
+            </div>
+            <div class="guide-box" style="margin-bottom:0; padding:2.2mm 3mm;">
+              <strong style="font-size:8.3pt;">ACUSACIÓN FINAL — LADRÓN:</strong> ___________________________ &nbsp; <strong>CÓMPLICE:</strong> ___________________________
+            </div>
+          </div>
+          <div class="cut-note">El Clan de los Garrochos · Dobla esta hoja tres veces (74 × 105 mm) para guardarla dentro del sobre del detective.</div>
+        </div>
+        
+</body>
+</html>

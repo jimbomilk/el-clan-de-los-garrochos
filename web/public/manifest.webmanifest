@@ -1,0 +1,17 @@
+{
+  "name": "El Clan de los Garrochos",
+  "short_name": "Garrochos",
+  "description": "Juego multijugador de intriga, política corrupta, oficios locos y deducción en vivo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#0c0d12",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

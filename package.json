@@ -1,0 +1,12 @@
+{
+  "name": "el-clan-de-los-garrochos-web",
+  "version": "2.1.0",
+  "description": "Juego web multijugador rejugable: El Clan de los Garrochos - Los Trapos Sucios del Politico",
+  "main": "web/server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node web/server.js"
+  }
+}

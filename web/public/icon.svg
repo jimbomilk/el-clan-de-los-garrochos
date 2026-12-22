@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#0c0d12"/>
+  <rect x="6" y="6" width="116" height="116" rx="19" fill="none" stroke="#d4af37" stroke-width="4"/>
+  <g transform="translate(20, 22)">
+    <path d="M6,44 C20,38 68,38 82,44 C88,47 84,53 44,53 C4,53 0,47 6,44 Z" fill="#d4af37"/>
+    <path d="M21,40 L28,14 C31,7 38,10 44,13 C50,10 57,7 60,14 L67,40 Z" fill="#d4af37"/>
+    <path d="M22,34 Q44,39 66,34 L65,29 Q44,34 23,29 Z" fill="#0c0d12"/>
+    <path d="M44,62 C36,58 26,59 21,66 C28,68 38,68 44,63.5 C50,68 60,68 67,66 C62,59 52,58 44,62 Z" fill="#d4af37"/>
+  </g>
+  <text x="64" y="110" fill="#ffffff" font-family="Georgia, serif" font-size="14" font-weight="900" letter-spacing="1" text-anchor="middle">GARROCHOS</text>
+</svg>
